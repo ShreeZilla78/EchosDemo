@@ -156,8 +156,10 @@ scale = Vector2(1.5, 1.5)
 shape = SubResource("RectangleShape2D_4gyqm")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1315524955]
+position = Vector2(0, -11.687498)
+scale = Vector2(1.6718749, 1.5843749)
 sprite_frames = SubResource("SpriteFrames_ad3ag")
-animation = &"death"
+animation = &"idle"
 
 [node name="Attack_Area" type="Area2D" parent="." unique_id=599162508]
 

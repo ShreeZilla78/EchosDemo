@@ -1,9 +1,10 @@
 extends CharacterBody2D
 
-const SPEED: int = 201
-const max_health: int = 30
+const SPEED: float = 201.0
+const MAX_HEALTH: int = 30
+const SORT_FEET_OFFSET: float = 21.5
 
-var health: int = max_health
+var health: int = MAX_HEALTH
 var last_direction: Vector2 = Vector2.RIGHT
 var is_attacking: bool = false
 var hitbox_offset: Vector2
@@ -19,19 +20,18 @@ var is_dead: bool = false
 
 
 func _ready() -> void:
-	hitbox_offset = hitbox.position
+	# The player's root now sits at the feet for correct tree sorting.
+	# Convert the scene's feet-relative hitbox position back to body-center offsets.
+	hitbox_offset = hitbox.position + Vector2(0.0, SORT_FEET_OFFSET)
+	update_hitbox_offset()
 
 
-
-func _process(_delta: float) -> void:
-
-	#hitbox.monitoring = false
-
+func _physics_process(_delta: float) -> void:
 	if is_dead:
 		velocity = Vector2.ZERO
-		print("Player is dead")
+		return
 	
-	if Input.is_action_pressed("attack") and not is_attacking:
+	if Input.is_action_just_pressed("attack") and not is_attacking:
 		attack()
 
 	if is_attacking:
@@ -91,42 +91,36 @@ func attack() -> void:
 
 # Hitbox functions
 func update_hitbox_offset() -> void:
-	var x = hitbox_offset.x
-	var y = hitbox_offset.y
-		
-	match last_direction:
-		Vector2.LEFT:
-			hitbox.position = Vector2(-x,y)
-		Vector2.RIGHT:
-			hitbox.position = Vector2(x,y)
-		Vector2.UP:
-			hitbox.position = Vector2(y,-x)
-		Vector2.DOWN:
-			hitbox.position = Vector2(-y,x)
+	var center_to_feet := Vector2(0.0, -SORT_FEET_OFFSET)
+	var offset_from_body_center: Vector2
+	if absf(last_direction.x) >= absf(last_direction.y):
+		offset_from_body_center = Vector2(signf(last_direction.x) * hitbox_offset.x, hitbox_offset.y)
+	elif last_direction.y < 0.0:
+		offset_from_body_center = Vector2(hitbox_offset.y, -hitbox_offset.x)
+	else:
+		offset_from_body_center = Vector2(-hitbox_offset.y, hitbox_offset.x)
+	hitbox.position = offset_from_body_center + center_to_feet
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
-	enemy = body
-	#body.take_damage(strength, position)
-	# if is_attacking and body.name.begins_with("Termite"):
-	#     body.take_damage(strength, position)
+	if body.name.begins_with("Termite"):
+		enemy = body
 
 func _on_animated_sprite_2d_animation_finished() -> void:
-	if is_attacking:
-		is_attacking = false
-		if enemy && enemy.name.begins_with("Termite"):
-			enemy.take_damage(strength, position)
-		else:
-			return
-	else:
+	if not is_attacking:
 		return
-	
-
-
-func _on_hitbox_body_exited(body: Node2D) -> void:
+	is_attacking = false
+	if is_instance_valid(enemy) and enemy.name.begins_with("Termite"):
+		enemy.take_damage(strength, global_position)
 	enemy = null
 
 
+func _on_hitbox_body_exited(body: Node2D) -> void:
+	if enemy == body:
+		enemy = null
+
+
 func take_damage(damage: int) -> void:
-	health =- damage
-	if health < 0:
+	health = maxi(0, health - damage)
+	if health == 0:
 		is_dead = true
+		velocity = Vector2.ZERO

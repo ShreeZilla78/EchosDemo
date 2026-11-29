@@ -128,7 +128,7 @@ animations = [{
 }],
 "loop": false,
 "name": &"Attack-Right",
-"speed": 10.0
+"speed": 25.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -237,21 +237,22 @@ slide_on_ceiling = false
 script = ExtResource("1_4flbx")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1597091494]
-position = Vector2(2.187505, 1.9687533)
+position = Vector2(2.187505, -19.53125)
 scale = Vector2(2.4701087, 2.3730474)
 sprite_frames = SubResource("SpriteFrames_fd4e3")
-animation = &"walk-South"
-frame = 1
-frame_progress = 0.7949931
+animation = &"Attack-Right"
+frame = 3
+frame_progress = 1.0
 
 [node name="HealthBox" type="CollisionShape2D" parent="." unique_id=288271390]
+position = Vector2(0, -21.5)
 shape = SubResource("RectangleShape2D_onrkg")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=174885439]
-position = Vector2(-10, -20)
+position = Vector2(-10, -41.5)
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=228248621]
-position = Vector2(26, 4)
+position = Vector2(26, -17.5)
 scale = Vector2(1.995, 1.995)
 collision_mask = 2
 metadata/_edit_group_ = true
