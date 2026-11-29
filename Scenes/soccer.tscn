@@ -249,7 +249,15 @@ size = Vector2(31, 1036)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8jtpv"]
 size = Vector2(1059, 20)
 
-[node name="Soccer" type="Node2D" unique_id=2054396842]
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8jtpv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6fp7e"]
+size = Vector2(2423, 88)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ru012"]
+size = Vector2(71.34668, 1428.152)
+
+[node name="Echos" type="Node2D" unique_id=2054396842]
 y_sort_enabled = true
 
 [node name="Lights" type="Node2D" parent="." unique_id=1400898309]
@@ -378,3 +386,22 @@ position = Vector2(682, 954)
 y_sort_enabled = true
 position = Vector2(627.5, -505)
 shape = SubResource("RectangleShape2D_6qxtd")
+
+[node name="StaticBody2D5" type="StaticBody2D" parent="." unique_id=1729743539]
+position = Vector2(3626, 3739)
+collision_layer = 3
+collision_mask = 0
+physics_material_override = SubResource("PhysicsMaterial_8jtpv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D5" unique_id=1561371422]
+position = Vector2(156, 370)
+shape = SubResource("RectangleShape2D_6fp7e")
+
+[node name="StaticBody2D6" type="StaticBody2D" parent="." unique_id=1969403223]
+position = Vector2(6185, 1946)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D6" unique_id=1207705092]
+position = Vector2(25.583984, 12.499878)
+scale = Vector2(0.67, 0.67)
+skew = -0.33161256
+shape = SubResource("RectangleShape2D_ru012")
