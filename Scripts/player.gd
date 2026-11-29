@@ -3,6 +3,7 @@ extends CharacterBody2D
 const SPEED: float = 201.0
 const MAX_HEALTH: int = 30
 const SORT_FEET_OFFSET: float = 21.5
+const KNOCKBACK_FORCE: float = 85.0
 
 var health: int = MAX_HEALTH
 var last_direction: Vector2 = Vector2.RIGHT
@@ -27,6 +28,7 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	#hitbox.monitoring = false
 	if is_dead:
 		velocity = Vector2.ZERO
 		return
@@ -48,7 +50,6 @@ func _process_movement() -> void:
 	var direction := Input.get_vector("left", "right", "up", "down")
 	
 	velocity = direction * SPEED
-	
 
 	if direction != Vector2.ZERO:
 		velocity = direction * SPEED
@@ -119,8 +120,12 @@ func _on_hitbox_body_exited(body: Node2D) -> void:
 		enemy = null
 
 
-func take_damage(damage: int) -> void:
-	health = maxi(0, health - damage)
-	if health == 0:
+func take_damage(damage: int, attacker_position: Vector2) -> void:
+	print(health)
+	health -= damage
+	if health < 0:
 		is_dead = true
-		velocity = Vector2.ZERO
+	else:
+		var knockback_direction = (position - attacker_position).normalized()
+		var target_position = position + knockback_direction * KNOCKBACK_FORCE
+		update_hitbox_offset()
