@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dmqlywoq1cfsj"]
+
+[ext_resource type="Texture2D" uid="uid://d0wufpmvvqvjv" path="res://icon.svg" id="1_opfno"]
+
+[node name="player Health" type="Node2D" unique_id=2129681825]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=986353468]
+texture = ExtResource("1_opfno")
+centered = false

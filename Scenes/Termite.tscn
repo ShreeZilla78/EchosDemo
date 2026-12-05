@@ -140,7 +140,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_x74gj"]
-radius = 39.051247
+radius = 27.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_afpow"]
 radius = 250.002
@@ -156,8 +156,10 @@ scale = Vector2(1.5, 1.5)
 shape = SubResource("RectangleShape2D_4gyqm")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1315524955]
+position = Vector2(0, -11.687498)
+scale = Vector2(1.6718749, 1.5843749)
 sprite_frames = SubResource("SpriteFrames_ad3ag")
-animation = &"death"
+animation = &"idle"
 
 [node name="Attack_Area" type="Area2D" parent="." unique_id=599162508]
 
@@ -165,6 +167,7 @@ animation = &"death"
 shape = SubResource("CircleShape2D_x74gj")
 
 [node name="Wander" type="Area2D" parent="." unique_id=350221459]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Wander" unique_id=504159243]
 shape = SubResource("CircleShape2D_afpow")
@@ -173,6 +176,9 @@ shape = SubResource("CircleShape2D_afpow")
 position = Vector2(-15, -35.999996)
 scale = Vector2(1.435, 1.435)
 
+[node name="Timer" type="Timer" parent="." unique_id=1822821678]
+
 [connection signal="body_entered" from="Attack_Area" to="." method="_on_attack_area_body_entered"]
 [connection signal="body_entered" from="Wander" to="." method="_on_wander_body_entered"]
 [connection signal="body_exited" from="Wander" to="." method="_on_wander_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,6 +1,5 @@
 extends CharacterBody2D
 
-
 const SPEED = 100.0
 const KNOCKBACK_FORCE = 100.0
 
@@ -10,36 +9,39 @@ var is_alive = true
 var strength = 5
 var is_attacking: bool = false
 
+var allow_attack: bool = true
+
 @onready var health_bar: Node2D = $Healthbar
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var timer: Timer = $Timer
 
+func _ready() -> void:
+	animated_sprite_2d.play("idle")
 
-func _physics_process(delta: float) -> void:
-	if is_alive and target:
-		_attack(delta)
-	elif target:
-		var direction = (target.position - position).normalized()
+func _physics_process(_delta: float) -> void:
+	if not is_alive:
+		velocity = Vector2.ZERO
+		return
+	if is_instance_valid(target):
+		var direction: Vector2 = (target.global_position - global_position).normalized()
 		velocity = direction * SPEED
-		move_and_slide()
-	elif not is_alive:
+	else:
 		velocity = Vector2.ZERO
 	move_and_slide()
-
-func _attack(delta: float) -> void:
-	var direction = (target.position - position).normalized()
-	position += direction * SPEED * delta
-	# if direction.x != 0:
-	# 	animated_sprite_2d.flip_h = direction.x < 0
-	# 	animated_sprite_2d.play("Run")
-		
+	if velocity.length_squared() > 0.0:
+		animated_sprite_2d.play("run")
+		if velocity.x != 0.0:
+			animated_sprite_2d.flip_h = velocity.x < 0.0
+	else:
+		animated_sprite_2d.play("idle")
 
 
 func take_damage(amount: int, attacker_position: Vector2) -> void:
-	health -= amount
-	health_bar.update_health_bar(health)
 	if !is_alive:
 		return
-	elif health <= 0:
+	health -= amount
+	health_bar.update_health_bar(maxi(health, 0))
+	if health <= 0:
 		_die()
 	else:
 		#knockback
@@ -53,10 +55,11 @@ func take_damage(amount: int, attacker_position: Vector2) -> void:
 
 func _die() -> void:
 	is_alive = false
-	#disable collision
+	velocity = Vector2.ZERO
 	$hitbox.set_deferred("disabled", true)
 	$Wander/CollisionShape2D.set_deferred("disabled", true)
-	
+	animated_sprite_2d.play("death")
+	await animated_sprite_2d.animation_finished
 	queue_free()
 
 func _on_wander_body_entered(body: Node2D) -> void:
@@ -64,19 +67,23 @@ func _on_wander_body_entered(body: Node2D) -> void:
 	if body.name == "player":
 		target = body
 	
-
 func _on_wander_body_exited(body: Node2D) -> void:
 	if body.name == "player":
 		target = null
 		# animated_sprite_2d.play("Idle")
 
-
-func _on_attack_box_body_entered(body: Node2D) -> void:
-	print(body)
-	#if body.name == "player":
-		#body.take_damage(strength, position)
-
-
 func _on_attack_area_body_entered(body: Node2D) -> void:
 	if body.name == "player":
-		body.take_damage(strength, position)
+		if not is_alive:
+			return
+		
+		if allow_attack:
+			body.take_damage(strength, position)
+			
+			timer.start(0.5)
+			allow_attack = false
+
+# Check if timer ended
+func _on_timer_timeout():
+	allow_attack = true
+	timer.stop()

@@ -32,5 +32,3 @@ func _on_exit_body_entered(body: Node2D) -> void:
 	#if body.name == "player":
 	#	level += 1
 	# 	call_deferred("_load_level", level)
-
-
