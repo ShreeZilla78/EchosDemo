@@ -3,10 +3,10 @@ extends CharacterBody2D
 const SPEED: float = 201.0
 const MAX_HEALTH: int = 30
 const SORT_FEET_OFFSET: float = 21.5
-<<<<<<< HEAD
-=======
-const KNOCKBACK_FORCE: float = 85.0
->>>>>>> 41a3299812eae4c4aa7496303684763522ddbb94
+# <<<<<<< HEAD
+# =======
+# const KNOCKBACK_FORCE: float = 85.0
+# >>>>>>> 41a3299812eae4c4aa7496303684763522ddbb94
 
 var health: int = MAX_HEALTH
 var last_direction: Vector2 = Vector2.RIGHT
@@ -28,8 +28,6 @@ func _ready() -> void:
 	# The player's root now sits at the feet for correct tree sorting.
 	# Convert the scene's feet-relative hitbox position back to body-center offsets.
 	hitbox_offset = hitbox.position + Vector2(0.0, SORT_FEET_OFFSET)
-<<<<<<< HEAD
-=======
 	update_hitbox_offset()
 
 
@@ -64,43 +62,42 @@ func _process_movement() -> void:
 		velocity = Vector2.ZERO
 
 	
->>>>>>> 41a3299812eae4c4aa7496303684763522ddbb94
 	update_hitbox_offset()
 
 
-func _physics_process(delta: float) -> void:
-	#hitbox.monitoring = false
-	if is_dead:
-		velocity = Vector2.ZERO
-		return
+# func _physics_process(delta: float) -> void:
+# 	#hitbox.monitoring = false
+# 	if is_dead:
+# 		velocity = Vector2.ZERO
+# 		return
 	
-	if Input.is_action_just_pressed("attack") and not is_attacking:
-		attack()
+# 	if Input.is_action_just_pressed("attack") and not is_attacking:
+# 		attack()
 
-	if is_attacking and not is_knocked_back:
-		velocity = Vector2.ZERO
-		return
+# 	if is_attacking and not is_knocked_back:
+# 		velocity = Vector2.ZERO
+# 		return
 		
-	if is_knocked_back:
-		velocity = velocity.move_toward(Vector2.ZERO, FRICTION * delta)
+# 	if is_knocked_back:
+# 		velocity = velocity.move_toward(Vector2.ZERO, FRICTION * delta)
 
-		if velocity.length() < 150.0:
-			velocity = Vector2.ZERO
-			is_knocked_back = false
-	else:
-		_process_movement()
+# 		if velocity.length() < 150.0:
+# 			velocity = Vector2.ZERO
+# 			is_knocked_back = false
+# 	else:
+# 		_process_movement()
 
-	process_animation()
-	move_and_slide()
+# 	process_animation()
+# 	move_and_slide()
 
-func _process_movement() -> void:
-	var direction := Input.get_vector("left", "right", "up", "down")
-	velocity = direction * SPEED
+# func _process_movement() -> void:
+# 	var direction := Input.get_vector("left", "right", "up", "down")
+# 	velocity = direction * SPEED
 
-	if direction != Vector2.ZERO:
-		last_direction = direction
+# 	if direction != Vector2.ZERO:
+# 		last_direction = direction
 
-	update_hitbox_offset()
+# 	update_hitbox_offset()
 
 func process_animation() -> void:
 	if is_attacking:
@@ -110,6 +107,7 @@ func process_animation() -> void:
 		animation("walk", last_direction)
 	else:
 		animation("idle", last_direction)
+
 
 func animation(prefix: String, dir: Vector2) -> void:
 	if dir.x != 0:
@@ -151,23 +149,20 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 	is_attacking = false
 	if is_instance_valid(enemy) and enemy.name.begins_with("Termite"):
 		enemy.take_damage(strength, global_position)
-<<<<<<< HEAD
-	
-	enemy = null
-=======
 	enemy = null
 
 
 func _on_hitbox_body_exited(body: Node2D) -> void:
 	if enemy == body:
 		enemy = null
->>>>>>> 41a3299812eae4c4aa7496303684763522ddbb94
+# >>>>>>> 41a3299812eae4c4aa7496303684763522ddbb94
 
-func _on_hitbox_body_exited(body: Node2D) -> void:
-	if enemy == body:
-		enemy = null
+# func _on_hitbox_body_exited(body: Node2D) -> void:
+# 	if enemy == body:
+# 		enemy = null
 
 func take_damage(damage: int, attacker_position: Vector2) -> void:
+	print(health)
 	health -= damage
 	health_bar.update_health_bar(maxi(health, 0))
 
