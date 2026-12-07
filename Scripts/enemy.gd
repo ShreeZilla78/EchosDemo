@@ -18,13 +18,6 @@ var allow_attack: bool = true
 func _ready() -> void:
 	animated_sprite_2d.play("idle")
 
-<<<<<<< HEAD
-=======
-func _ready() -> void:
-	animated_sprite_2d.play("idle")
-
-
->>>>>>> 41a3299812eae4c4aa7496303684763522ddbb94
 func _physics_process(_delta: float) -> void:
 	if not is_alive:
 		velocity = Vector2.ZERO
@@ -79,10 +72,6 @@ func _on_wander_body_exited(body: Node2D) -> void:
 		target = null
 		# animated_sprite_2d.play("Idle")
 
-<<<<<<< HEAD
-=======
-
->>>>>>> 41a3299812eae4c4aa7496303684763522ddbb94
 func _on_attack_area_body_entered(body: Node2D) -> void:
 	if body.name == "player":
 		if not is_alive:
