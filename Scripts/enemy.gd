@@ -2,9 +2,10 @@ extends CharacterBody2D
 
 const SPEED = 100.0
 const KNOCKBACK_FORCE = 100.0
+const MAX_HEALTH = 20
 
 var target = null
-var health = 20
+var health = MAX_HEALTH
 var is_alive = true
 var strength = 5
 var is_attacking: bool = false
@@ -40,7 +41,7 @@ func take_damage(amount: int, attacker_position: Vector2) -> void:
 	if !is_alive:
 		return
 	health -= amount
-	health_bar.update_health_bar(maxi(health, 0))
+	health_bar.update_health_bar(maxi(health, 0), MAX_HEALTH)
 	if health <= 0:
 		_die()
 	else:

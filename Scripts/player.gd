@@ -164,7 +164,7 @@ func _on_hitbox_body_exited(body: Node2D) -> void:
 func take_damage(damage: int, attacker_position: Vector2) -> void:
 	print(health)
 	health -= damage
-	health_bar.update_health_bar(maxi(health, 0))
+	health_bar.update_health_bar(maxi(health, 0), MAX_HEALTH)
 
 	if is_dead:
 		return
