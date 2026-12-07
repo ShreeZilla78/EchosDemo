@@ -1,7 +1,6 @@
 extends CharacterBody2D
 
 const SPEED = 100.0
-const KNOCKBACK_FORCE = 100.0
 const MAX_HEALTH = 20
 
 var target = null
@@ -12,6 +11,12 @@ var is_attacking: bool = false
 
 var allow_attack: bool = true
 
+const KNOCKBACK_FORCE: int = 400
+const FRICTION: int = 400
+var is_knocked_back: bool = false
+
+const APPLIED_KNOCKBACK: int = 400
+
 @onready var health_bar: Node2D = $Healthbar
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var timer: Timer = $Timer
@@ -19,23 +24,32 @@ var allow_attack: bool = true
 func _ready() -> void:
 	animated_sprite_2d.play("idle")
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if not is_alive:
 		velocity = Vector2.ZERO
 		return
-	if is_instance_valid(target):
-		var direction: Vector2 = (target.global_position - global_position).normalized()
-		velocity = direction * SPEED
+		
+	if is_knocked_back:
+		velocity = velocity.move_toward(Vector2.ZERO, FRICTION * delta)
+
+		if velocity.length() < 250.0:
+			velocity = Vector2.ZERO
+			is_knocked_back = false
 	else:
-		velocity = Vector2.ZERO
+		if is_instance_valid(target):
+			var direction: Vector2 = (target.global_position - global_position).normalized()
+			velocity = direction * SPEED
+		else:
+			velocity = Vector2.ZERO
+			
 	move_and_slide()
+	
 	if velocity.length_squared() > 0.0:
 		animated_sprite_2d.play("run")
 		if velocity.x != 0.0:
 			animated_sprite_2d.flip_h = velocity.x < 0.0
 	else:
 		animated_sprite_2d.play("idle")
-
 
 func take_damage(amount: int, attacker_position: Vector2) -> void:
 	if !is_alive:
@@ -45,14 +59,14 @@ func take_damage(amount: int, attacker_position: Vector2) -> void:
 	if health <= 0:
 		_die()
 	else:
-		#knockback
-		var knockback_direction = (position - attacker_position).normalized()
-		var target_position = position + knockback_direction * KNOCKBACK_FORCE
-
-		var tween = create_tween()
-		tween.set_ease(Tween.EASE_OUT)
-		tween.set_trans(Tween.TRANS_CUBIC)
-		tween.tween_property(self, "position", target_position, 0.1)
+		var knockback_direction = (global_position - attacker_position).normalized()
+		
+		if knockback_direction == Vector2.ZERO:
+			knockback_direction = Vector2.RIGHT
+	
+		velocity = knockback_direction * KNOCKBACK_FORCE
+		
+		is_knocked_back = true
 
 func _die() -> void:
 	is_alive = false
@@ -79,7 +93,7 @@ func _on_attack_area_body_entered(body: Node2D) -> void:
 			return
 		
 		if allow_attack:
-			body.take_damage(strength, position)
+			body.take_damage(strength, position, APPLIED_KNOCKBACK)
 			
 			timer.start(0.5)
 			allow_attack = false

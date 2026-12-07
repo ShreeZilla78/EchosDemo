@@ -16,8 +16,7 @@ var strength: int = 8
 var enemy = null
 var is_dead: bool = false
 
-const KNOCKBACK_FORCE: float = 400.0
-const FRICTION: float = 400.0
+@export var FRICTION: float = 400.0
 var is_knocked_back: bool = false
 
 @onready var hitbox: Area2D = $Hitbox
@@ -30,25 +29,29 @@ func _ready() -> void:
 	hitbox_offset = hitbox.position + Vector2(0.0, SORT_FEET_OFFSET)
 	update_hitbox_offset()
 
-
-func _physics_process(_delta: float) -> void:
-	#hitbox.monitoring = false
+func _physics_process(delta: float) -> void:
 	if is_dead:
 		velocity = Vector2.ZERO
 		return
-	
+		
 	if Input.is_action_just_pressed("attack") and not is_attacking:
 		attack()
 
-	if is_attacking:
+	if is_attacking and not is_knocked_back:
 		velocity = Vector2.ZERO
 		return
+			
+	if is_knocked_back:
+		velocity = velocity.move_toward(Vector2.ZERO, FRICTION * delta)
 
-	_process_movement()
+		if velocity.length() < 250.0:
+			velocity = Vector2.ZERO
+			is_knocked_back = false
+	else:
+		_process_movement()
+
 	process_animation()
 	move_and_slide()
-
-
 
 func _process_movement() -> void:
 	var direction := Input.get_vector("left", "right", "up", "down")
@@ -60,44 +63,8 @@ func _process_movement() -> void:
 		last_direction = direction
 	else:
 		velocity = Vector2.ZERO
-
 	
 	update_hitbox_offset()
-
-
-# func _physics_process(delta: float) -> void:
-# 	#hitbox.monitoring = false
-# 	if is_dead:
-# 		velocity = Vector2.ZERO
-# 		return
-	
-# 	if Input.is_action_just_pressed("attack") and not is_attacking:
-# 		attack()
-
-# 	if is_attacking and not is_knocked_back:
-# 		velocity = Vector2.ZERO
-# 		return
-		
-# 	if is_knocked_back:
-# 		velocity = velocity.move_toward(Vector2.ZERO, FRICTION * delta)
-
-# 		if velocity.length() < 150.0:
-# 			velocity = Vector2.ZERO
-# 			is_knocked_back = false
-# 	else:
-# 		_process_movement()
-
-# 	process_animation()
-# 	move_and_slide()
-
-# func _process_movement() -> void:
-# 	var direction := Input.get_vector("left", "right", "up", "down")
-# 	velocity = direction * SPEED
-
-# 	if direction != Vector2.ZERO:
-# 		last_direction = direction
-
-# 	update_hitbox_offset()
 
 func process_animation() -> void:
 	if is_attacking:
@@ -107,7 +74,6 @@ func process_animation() -> void:
 		animation("walk", last_direction)
 	else:
 		animation("idle", last_direction)
-
 
 func animation(prefix: String, dir: Vector2) -> void:
 	if dir.x != 0:
@@ -161,7 +127,7 @@ func _on_hitbox_body_exited(body: Node2D) -> void:
 # 	if enemy == body:
 # 		enemy = null
 
-func take_damage(damage: int, attacker_position: Vector2) -> void:
+func take_damage(damage: int, attacker_position: Vector2, applied_knockback: float) -> void:
 	print(health)
 	health -= damage
 	health_bar.update_health_bar(maxi(health, 0), MAX_HEALTH)
@@ -176,7 +142,7 @@ func take_damage(damage: int, attacker_position: Vector2) -> void:
 		if knockback_direction == Vector2.ZERO:
 			knockback_direction = Vector2.RIGHT
 	
-		velocity = knockback_direction * KNOCKBACK_FORCE
+		velocity = knockback_direction * applied_knockback
 		
 		is_knocked_back = true
 		update_hitbox_offset()
