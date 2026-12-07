@@ -27,11 +27,15 @@ func _ready() -> void:
 	# The player's root now sits at the feet for correct tree sorting.
 	# Convert the scene's feet-relative hitbox position back to body-center offsets.
 	hitbox_offset = hitbox.position + Vector2(0.0, SORT_FEET_OFFSET)
+	
+	go_to_position(MainMaps.last_checkpoint)
+	
 	update_hitbox_offset()
 
 func _physics_process(delta: float) -> void:
 	if is_dead:
 		velocity = Vector2.ZERO
+		die()
 		return
 		
 	if Input.is_action_just_pressed("attack") and not is_attacking:
@@ -146,3 +150,11 @@ func take_damage(damage: int, attacker_position: Vector2, applied_knockback: flo
 		
 		is_knocked_back = true
 		update_hitbox_offset()
+
+func go_to_position(pos: Vector2 = Vector2.ZERO):
+	global_position = pos
+		
+func die():
+	go_to_position(MainMaps.last_checkpoint)
+	health = MAX_HEALTH
+	is_dead = false

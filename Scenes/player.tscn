@@ -263,7 +263,7 @@ position = Vector2(-4.7683716e-07, 0)
 shape = SubResource("RectangleShape2D_cvnsp")
 
 [node name="Healthbar" parent="." unique_id=680834237 instance=ExtResource("3_6t5aa")]
-position = Vector2(-25, -73)
+position = Vector2(-21.000002, -73.00001)
 scale = Vector2(2.25, 2.25)
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

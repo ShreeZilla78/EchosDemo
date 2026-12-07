@@ -3,16 +3,17 @@ extends Node
 var level: int = 1
 var current_map_root: Node = null
 
+var last_checkpoint: Vector2 = Vector2.ZERO
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	current_map_root = get_node("Soccer")
+	current_map_root = get_tree().current_scene.get_node("Soccer")
+	last_checkpoint = current_map_root.get_node_or_null("SpawnPoint").global_position
 	#this sets the current map var to the Soccer scene that we connected
 
 	var exit = current_map_root.get_node_or_null("Exit")
 	if exit:
 		exit.body_entered.connect(_on_exit_body_entered)
-
 
 func _load_level(level_number: int) -> void:
 	if current_map_root:
