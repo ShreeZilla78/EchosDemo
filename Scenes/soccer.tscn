@@ -354,6 +354,7 @@ position = Vector2(2588, 1771)
 position = Vector2(2994, 2691)
 
 [node name="Exit" type="Area2D" parent="." unique_id=80871674]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Exit" unique_id=1494679493]
 position = Vector2(1295, 180)
