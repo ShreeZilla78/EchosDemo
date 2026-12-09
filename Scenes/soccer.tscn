@@ -355,8 +355,8 @@ position = Vector2(2588, 1771)
 position = Vector2(2994, 2691)
 
 [node name="Node2D" parent="Enemies" unique_id=603569050 instance=ExtResource("10_ru012")]
-position = Vector2(3580, 1992)
-scale = Vector2(3, 3)
+position = Vector2(4424.9995, 2315)
+scale = Vector2(6.55, 6.55)
 
 [node name="Exit" type="Area2D" parent="." unique_id=80871674]
 visible = false
