@@ -125,11 +125,6 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 func _on_hitbox_body_exited(body: Node2D) -> void:
 	if enemy == body:
 		enemy = null
-# >>>>>>> 41a3299812eae4c4aa7496303684763522ddbb94
-
-# func _on_hitbox_body_exited(body: Node2D) -> void:
-# 	if enemy == body:
-# 		enemy = null
 
 func take_damage(damage: int, attacker_position: Vector2, applied_knockback: float) -> void:
 	print(health)
@@ -157,4 +152,5 @@ func go_to_position(pos: Vector2 = Vector2.ZERO):
 func die():
 	go_to_position(MainMaps.last_checkpoint)
 	health = MAX_HEALTH
+	health_bar.update_health_bar(health, MAX_HEALTH)
 	is_dead = false

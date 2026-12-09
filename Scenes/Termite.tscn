@@ -178,7 +178,6 @@ scale = Vector2(1.435, 1.435)
 
 [node name="Timer" type="Timer" parent="." unique_id=1822821678]
 
-[connection signal="body_entered" from="Attack_Area" to="." method="_on_attack_area_body_entered"]
 [connection signal="body_entered" from="Wander" to="." method="_on_wander_body_entered"]
 [connection signal="body_exited" from="Wander" to="." method="_on_wander_body_exited"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

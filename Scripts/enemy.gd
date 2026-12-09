@@ -28,7 +28,8 @@ func _physics_process(delta: float) -> void:
 	if not is_alive:
 		velocity = Vector2.ZERO
 		return
-		
+	
+	# Apply knockback casued by player's attack
 	if is_knocked_back:
 		velocity = velocity.move_toward(Vector2.ZERO, FRICTION * delta)
 
@@ -44,6 +45,20 @@ func _physics_process(delta: float) -> void:
 			
 	move_and_slide()
 	
+	# Attack player if inside of attack area
+	var player_inside: Node2D = _check_overlaps()
+	if player_inside != null:
+		animated_sprite_2d.play("idle")
+		
+		if allow_attack:
+			player_inside.take_damage(strength, position, APPLIED_KNOCKBACK)
+			
+			timer.start(0.5)
+			allow_attack = false
+			
+		return
+	
+	# Play animations
 	if velocity.length_squared() > 0.0:
 		animated_sprite_2d.play("run")
 		if velocity.x != 0.0:
@@ -85,20 +100,18 @@ func _on_wander_body_entered(body: Node2D) -> void:
 func _on_wander_body_exited(body: Node2D) -> void:
 	if body.name == "player":
 		target = null
-		# animated_sprite_2d.play("Idle")
-
-func _on_attack_area_body_entered(body: Node2D) -> void:
-	if body.name == "player":
-		if not is_alive:
-			return
 		
-		if allow_attack:
-			body.take_damage(strength, position, APPLIED_KNOCKBACK)
-			
-			timer.start(0.5)
-			allow_attack = false
-
-# Check if timer ended
 func _on_timer_timeout():
 	allow_attack = true
 	timer.stop()
+
+# Check if the player is inside of our attack area
+func _check_overlaps() -> Node2D:
+	var overlapping: Array[Node2D] = $Attack_Area.get_overlapping_bodies()
+	if overlapping.is_empty():
+		return null
+	for node: Node2D in overlapping:
+		if node.name == "player":
+			return node
+	
+	return null
