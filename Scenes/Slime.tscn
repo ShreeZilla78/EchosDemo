@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://bnx5uhd4023r7"]
 
 [ext_resource type="Texture2D" uid="uid://dr8ol5wk8l5bs" path="res://Assets/Slimes/Tiled_files/Slime2_Run_body.png" id="1_7yyg5"]
+[ext_resource type="Script" uid="uid://bkjoeb4hqstjb" path="res://Scripts/slime.gd" id="1_qmdr4"]
 [ext_resource type="Texture2D" uid="uid://c3wid7v34feqe" path="res://Assets/Slimes/Tiled_files/Slime2_Death_body.png" id="2_xsyo3"]
 [ext_resource type="Texture2D" uid="uid://gcq4phtfnpvc" path="res://Assets/Slimes/Tiled_files/Slime2_Idle_body.png" id="3_oi5nh"]
 [ext_resource type="Texture2D" uid="uid://eorl667n304n" path="res://Assets/Slimes/Tiled_files/Slime2_Hurt_body.png" id="3_xsyo3"]
+[ext_resource type="PackedScene" uid="uid://tqqh5nethot3" path="res://Scenes/healthbar.tscn" id="5_oi5nh"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_oi5nh"]
 atlas = ExtResource("1_7yyg5")
@@ -900,8 +902,42 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qmdr4"]
+size = Vector2(22, 21)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3mnvw"]
+radius = 21.023796
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h65gf"]
+radius = 71.00704
+
 [node name="Node2D" type="Node2D" unique_id=1297465749]
+script = ExtResource("1_qmdr4")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=103503351]
 sprite_frames = SubResource("SpriteFrames_dlgmq")
 animation = &"idle-Left"
+
+[node name="hitbox" type="CollisionShape2D" parent="." unique_id=726436287]
+visible = false
+position = Vector2(0.5, 1.25)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_qmdr4")
+
+[node name="Attack_Area" type="Area2D" parent="." unique_id=808854072]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Attack_Area" unique_id=1504722655]
+shape = SubResource("CircleShape2D_3mnvw")
+
+[node name="Wander" type="Area2D" parent="." unique_id=169567842]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wander" unique_id=1708863019]
+shape = SubResource("CircleShape2D_h65gf")
+
+[node name="Healthbar" parent="." unique_id=680834237 instance=ExtResource("5_oi5nh")]
+position = Vector2(-15, -20)
+scale = Vector2(1.435, 1.435)
+
+[node name="Timer" type="Timer" parent="." unique_id=1966180697]
