@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bnx5uhd4023r7"]
+[gd_scene format=3 uid="uid://cupsb6jkd8hop"]
 
 [ext_resource type="Texture2D" uid="uid://dr8ol5wk8l5bs" path="res://Assets/Slimes/Tiled_files/Slime2_Run_body.png" id="1_7yyg5"]
 [ext_resource type="Script" uid="uid://bkjoeb4hqstjb" path="res://Scripts/slime.gd" id="1_qmdr4"]
@@ -911,7 +911,7 @@ radius = 21.023796
 [sub_resource type="CircleShape2D" id="CircleShape2D_h65gf"]
 radius = 71.00704
 
-[node name="Node2D" type="Node2D" unique_id=1297465749]
+[node name="Node2D" type="CharacterBody2D" unique_id=18870396]
 script = ExtResource("1_qmdr4")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=103503351]
@@ -919,7 +919,6 @@ sprite_frames = SubResource("SpriteFrames_dlgmq")
 animation = &"idle-Left"
 
 [node name="hitbox" type="CollisionShape2D" parent="." unique_id=726436287]
-visible = false
 position = Vector2(0.5, 1.25)
 scale = Vector2(0.5, 0.5)
 shape = SubResource("RectangleShape2D_qmdr4")
