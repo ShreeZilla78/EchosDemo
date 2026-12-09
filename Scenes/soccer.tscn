@@ -9,7 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://dufr0wpe0pwxg" path="res://Scenes/Termite.tscn" id="3_kmtla"]
 [ext_resource type="Texture2D" uid="uid://tk1ihyvu6okt" path="res://Assets/Map/TilemapDemo.png" id="4_6fp7e"]
 [ext_resource type="Texture2D" uid="uid://bd004tssj3l46" path="res://Assets/Pixel Crawler - Free Pack/Environment/Props/Static/Shadows.png" id="6_8jtpv"]
-[ext_resource type="Script" uid="uid://cwoqeg1jwbiqr" path="res://Scripts/spawn_point.gd" id="10_6fp7e"]
+[ext_resource type="Script" path="res://Scripts/spawn_point.gd" id="10_6fp7e"]
+[ext_resource type="PackedScene" uid="uid://cju5arh5pkd10" path="res://Scenes/Bob.tscn" id="10_ru012"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_8jtpv"]
 metadata/_preview_in_3d_space_ = true
@@ -352,6 +353,10 @@ position = Vector2(2588, 1771)
 
 [node name="Termite5" parent="Enemies" unique_id=1679278119 instance=ExtResource("3_kmtla")]
 position = Vector2(2994, 2691)
+
+[node name="Node2D" parent="Enemies" unique_id=603569050 instance=ExtResource("10_ru012")]
+position = Vector2(3580, 1992)
+scale = Vector2(3, 3)
 
 [node name="Exit" type="Area2D" parent="." unique_id=80871674]
 visible = false
