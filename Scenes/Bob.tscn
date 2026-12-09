@@ -160,11 +160,13 @@ animation = &"death"
 shape = SubResource("RectangleShape2D_adsw7")
 
 [node name="Attack" type="Area2D" parent="." unique_id=1530950542]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Attack" unique_id=870244955]
 shape = SubResource("CircleShape2D_gksmm")
 
 [node name="Wander" type="Area2D" parent="." unique_id=616422618]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Wander" unique_id=1023406673]
 shape = SubResource("CircleShape2D_s2lif")
