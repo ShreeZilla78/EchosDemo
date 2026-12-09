@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+class_name Slime
+
 const SPEED = 100.0
 const MAX_HEALTH = 20
 
