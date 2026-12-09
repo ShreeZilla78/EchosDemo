@@ -4,6 +4,8 @@ class_name Slime
 
 const SPEED = 100.0
 const MAX_HEALTH = 20
+const KNOCKBACK_FORCE: int = 400
+const FRICTION: int = 400
 
 var target = null
 var health = MAX_HEALTH
@@ -13,8 +15,6 @@ var is_attacking: bool = false
 
 var allow_attack: bool = true
 
-const KNOCKBACK_FORCE: int = 400
-const FRICTION: int = 400
 var is_knocked_back: bool = false
 
 const APPLIED_KNOCKBACK: int = 400
