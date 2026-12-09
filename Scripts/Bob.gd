@@ -16,7 +16,7 @@ var KNOCKBACK_FORCE: float = 85.0
 var enemy = null
 
 @onready var health_bar: Node2D = $Healthbar
-@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D2
 @onready var timer: Timer = $Timer
 
 @export var state: BobState = BobState.IDLE
@@ -48,4 +48,3 @@ func _on_attack_body_entered(body: Node2D) -> void:
 	if body.name == "Player" and not is_dead:
 		enemy = body
 		state = BobState.ATTACK
-
