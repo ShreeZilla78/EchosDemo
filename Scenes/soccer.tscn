@@ -354,7 +354,8 @@ position = Vector2(2588, 1771)
 [node name="Termite5" parent="Enemies" unique_id=1679278119 instance=ExtResource("3_kmtla")]
 position = Vector2(2994, 2691)
 
-[node name="Node2D" parent="Enemies" unique_id=603569050 instance=ExtResource("10_ru012")]
+[node name="BOB" parent="Enemies" unique_id=603569050 instance=ExtResource("10_ru012")]
+y_sort_enabled = true
 position = Vector2(4424.9995, 2315)
 scale = Vector2(6.55, 6.55)
 

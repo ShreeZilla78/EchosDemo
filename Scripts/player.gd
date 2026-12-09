@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const SPEED: float = 201.0
+const SPEED: float = 400.0
 const MAX_HEALTH: int = 30
 const SORT_FEET_OFFSET: float = 21.5
 # <<<<<<< HEAD
