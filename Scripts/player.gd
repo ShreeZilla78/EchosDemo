@@ -127,7 +127,6 @@ func _on_hitbox_body_exited(body: Node2D) -> void:
 		enemy = null
 
 func take_damage(damage: int, attacker_position: Vector2, applied_knockback: float) -> void:
-	print(health)
 	health -= damage
 	health_bar.update_health_bar(maxi(health, 0), MAX_HEALTH)
 

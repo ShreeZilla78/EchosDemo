@@ -145,7 +145,7 @@ radius = 27.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_afpow"]
 radius = 250.002
 
-[node name="Termite" type="CharacterBody2D" unique_id=1040112045]
+[node name="enemy_Termite" type="CharacterBody2D" unique_id=1040112045]
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_1f0kj")
@@ -173,7 +173,7 @@ visible = false
 shape = SubResource("CircleShape2D_afpow")
 
 [node name="Healthbar" parent="." unique_id=680834237 instance=ExtResource("3_afpow")]
-position = Vector2(-15, -35.999996)
+position = Vector2(-15, -50)
 scale = Vector2(1.435, 1.435)
 
 [node name="Timer" type="Timer" parent="." unique_id=1822821678]

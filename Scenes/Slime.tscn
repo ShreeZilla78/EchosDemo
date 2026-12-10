@@ -105,35 +105,35 @@ region = Rect2(448, 192, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_aisuu"]
 atlas = ExtResource("1_7yyg5")
-region = Rect2(0, 64, 64, 64)
+region = Rect2(0, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tal75"]
 atlas = ExtResource("1_7yyg5")
-region = Rect2(64, 64, 64, 64)
+region = Rect2(64, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7h816"]
 atlas = ExtResource("1_7yyg5")
-region = Rect2(128, 64, 64, 64)
+region = Rect2(128, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nevve"]
 atlas = ExtResource("1_7yyg5")
-region = Rect2(192, 64, 64, 64)
+region = Rect2(192, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x2nwx"]
 atlas = ExtResource("1_7yyg5")
-region = Rect2(256, 64, 64, 64)
+region = Rect2(256, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sadrg"]
 atlas = ExtResource("1_7yyg5")
-region = Rect2(320, 64, 64, 64)
+region = Rect2(320, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8gdrv"]
 atlas = ExtResource("1_7yyg5")
-region = Rect2(384, 64, 64, 64)
+region = Rect2(384, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wf5fp"]
 atlas = ExtResource("1_7yyg5")
-region = Rect2(448, 64, 64, 64)
+region = Rect2(448, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dcu2g"]
 atlas = ExtResource("2_xsyo3")
@@ -500,7 +500,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"Attack-Left",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -529,7 +529,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"Attack-North",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -558,7 +558,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"Attack-Right",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -587,7 +587,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"Attack-South",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -622,7 +622,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"Death-Left",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -657,7 +657,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"Death-North",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -692,7 +692,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"Death-Right",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -727,7 +727,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"Death-South",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -747,7 +747,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"Hurt-Left",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -767,7 +767,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"Hurt-North",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -787,7 +787,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"Hurt-Right",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -807,7 +807,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"Hurt-South",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -830,7 +830,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"idle-Left",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -853,7 +853,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"idle-North",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -876,7 +876,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"idle-Right",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -899,7 +899,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"idle-South",
-"speed": 5.0
+"speed": 10.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qmdr4"]
@@ -911,33 +911,39 @@ radius = 21.023796
 [sub_resource type="CircleShape2D" id="CircleShape2D_h65gf"]
 radius = 71.00704
 
-[node name="Node2D" type="Node2D" unique_id=1297465749]
+[node name="Slime" type="CharacterBody2D" unique_id=356514572]
 script = ExtResource("1_qmdr4")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=103503351]
+scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_dlgmq")
-animation = &"idle-Left"
+animation = &"Attack-Right"
+speed_scale = 0.8
 
 [node name="hitbox" type="CollisionShape2D" parent="." unique_id=726436287]
-visible = false
 position = Vector2(0.5, 1.25)
-scale = Vector2(0.5, 0.5)
+scale = Vector2(2, 2)
 shape = SubResource("RectangleShape2D_qmdr4")
 
 [node name="Attack_Area" type="Area2D" parent="." unique_id=808854072]
-visible = false
+z_index = 1
+scale = Vector2(2.75, 2.75)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Attack_Area" unique_id=1504722655]
 shape = SubResource("CircleShape2D_3mnvw")
 
 [node name="Wander" type="Area2D" parent="." unique_id=169567842]
-visible = false
+scale = Vector2(2.5, 2.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Wander" unique_id=1708863019]
 shape = SubResource("CircleShape2D_h65gf")
 
 [node name="Healthbar" parent="." unique_id=680834237 instance=ExtResource("5_oi5nh")]
-position = Vector2(-15, -20)
-scale = Vector2(1.435, 1.435)
+position = Vector2(-27, -72)
+scale = Vector2(2.5, 2.5)
 
 [node name="Timer" type="Timer" parent="." unique_id=1966180697]
+
+[connection signal="body_entered" from="Wander" to="." method="_on_wander_body_entered"]
+[connection signal="body_exited" from="Wander" to="." method="_on_wander_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
