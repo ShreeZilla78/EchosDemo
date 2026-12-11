@@ -21,3 +21,5 @@ func update_save(max_health: int, xhealth: int, xlast_direction: Vector2, xstren
 	is_dead = xis_dead
 
 	position = pos
+
+	MainMaps.save_game.write_savefile()

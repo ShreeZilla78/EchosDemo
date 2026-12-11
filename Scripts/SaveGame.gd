@@ -7,6 +7,7 @@ const SAVE_GAME_PATH := "user:://savefile.tres"
 
 func write_savefile() -> void:
 	ResourceSaver.save(self, SAVE_GAME_PATH)
+	print("Saved Successfully")
 	
 func load_savefile() -> Resource:
 	if ResourceLoader.exists(SAVE_GAME_PATH):
