@@ -260,6 +260,8 @@ size = Vector2(2423, 88)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ru012"]
 size = Vector2(71.34668, 1428.152)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_e6e7t"]
+
 [node name="Echos" type="Node2D" unique_id=2054396842]
 y_sort_enabled = true
 
@@ -337,6 +339,7 @@ tile_set = SubResource("TileSet_3hoaa")
 
 [node name="player" parent="Environment" unique_id=440439963 instance=ExtResource("2_ujywx")]
 position = Vector2(319, 182.5)
+FRICTION = null
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1422358562]
 
@@ -424,3 +427,9 @@ shape = SubResource("RectangleShape2D_ru012")
 [node name="SpawnPoint" type="Area2D" parent="." unique_id=1419581106]
 position = Vector2(362, 275)
 script = ExtResource("10_6fp7e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnPoint" unique_id=490895064]
+scale = Vector2(2.5, 2.5)
+shape = SubResource("CircleShape2D_e6e7t")
+
+[connection signal="body_entered" from="SpawnPoint" to="SpawnPoint" method="_on_body_entered"]

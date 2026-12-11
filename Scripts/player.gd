@@ -1,20 +1,17 @@
 extends CharacterBody2D
 
 const SPEED: float = 400.0
-const MAX_HEALTH: int = 30
+var MAX_HEALTH: int = MainMaps.save_game.player_stats.MAX_HEALTH
 const SORT_FEET_OFFSET: float = 21.5
-# <<<<<<< HEAD
-# =======
-# const KNOCKBACK_FORCE: float = 85.0
-# >>>>>>> 41a3299812eae4c4aa7496303684763522ddbb94
 
-var health: int = MAX_HEALTH
-var last_direction: Vector2 = Vector2.RIGHT
-var is_attacking: bool = false
+var health: int = MainMaps.save_game.player_stats.health
+var last_direction: Vector2 = MainMaps.save_game.player_stats.last_direction
+var strength: int = MainMaps.save_game.player_stats.strength
+var enemy = MainMaps.save_game.player_stats.enemy
+var is_dead: bool = MainMaps.save_game.player_stats.is_dead
+
 var hitbox_offset: Vector2
-var strength: int = 8
-var enemy = null
-var is_dead: bool = false
+var is_attacking: bool = false
 
 @export var FRICTION: float = 400.0
 var is_knocked_back: bool = false
@@ -37,6 +34,9 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector2.ZERO
 		die()
 		return
+		
+	if Input.is_action_just_pressed("Save Game"):
+		MainMaps.save_game.player_stats.update_save(MAX_HEALTH, health, last_direction, strength, enemy, is_dead)
 		
 	if Input.is_action_just_pressed("attack") and not is_attacking:
 		attack()
@@ -152,4 +152,7 @@ func die():
 	go_to_position(MainMaps.last_checkpoint)
 	health = MAX_HEALTH
 	health_bar.update_health_bar(health, MAX_HEALTH)
+	enemy = null
 	is_dead = false
+	
+	MainMaps.save_game.player_stats.update_save(MAX_HEALTH, health, last_direction, strength, enemy, is_dead)
