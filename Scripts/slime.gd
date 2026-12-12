@@ -17,7 +17,7 @@ var allow_attack: bool = true
 
 var is_knocked_back: bool = false
 
-const APPLIED_KNOCKBACK: int = 400
+const APPLIED_KNOCKBACK: int = 200
 
 var CurrentDir: String = "South"
 
@@ -32,6 +32,20 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if not is_alive:
 		velocity = Vector2.ZERO
+		return
+		
+	# Attack player if inside of attack area
+	var player_inside: Node2D = _check_overlaps()
+	if player_inside != null:
+		var animation_name = "Attack-" + CurrentDir
+		animated_sprite_2d.play(animation_name)
+		
+		if allow_attack:
+			player_inside.take_damage(strength, position, APPLIED_KNOCKBACK)
+			
+			timer.start(0.5)
+			allow_attack = false
+			
 		return
 	
 	# Apply knockback casued by player's attack
@@ -50,38 +64,22 @@ func _physics_process(delta: float) -> void:
 			
 	move_and_slide()
 	
-	# Attack player if inside of attack area
-	var player_inside: Node2D = _check_overlaps()
-	if player_inside != null:
-		var animation_name = "idle-" + CurrentDir
-		animated_sprite_2d.play(animation_name)
-		
-		if allow_attack:
-			player_inside.take_damage(strength, position, APPLIED_KNOCKBACK)
-			
-			timer.start(0.5)
-			allow_attack = false
-			
-		return
-	
 	# Play animations
 	if velocity.length_squared() > 0.0:
-		if velocity.x < 0.0:
-			animated_sprite_2d.play("Attack-Left")
-			CurrentDir = "Left"
+		if absf(velocity.x) > absf(velocity.y):
+			CurrentDir = "Left" if velocity.x < 0.0 else "Right"
 		else:
-			animated_sprite_2d.play("Attack-Right")
-			CurrentDir = "Right"
-			
-		if velocity.y < 0.0:
-			animated_sprite_2d.play("Attack-South")
-			CurrentDir = "South"
-		else:
-			animated_sprite_2d.play("Attack-North")
-			CurrentDir = "North"
+			CurrentDir = "North" if velocity.y < 0.0 else "South"
+
+		var animation_name = "Attack-" + CurrentDir
+
+		if animated_sprite_2d.animation != animation_name:
+			animated_sprite_2d.play(animation_name)
 	else:
 		var animation_name = "idle-" + CurrentDir
-		animated_sprite_2d.play(animation_name)
+
+		if animated_sprite_2d.animation != animation_name:
+			animated_sprite_2d.play(animation_name)
 
 func take_damage(amount: int, attacker_position: Vector2) -> void:
 	if !is_alive:
