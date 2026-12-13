@@ -620,7 +620,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_lnk2i")
 }],
-"loop": true,
+"loop": false,
 "name": &"Death-Left",
 "speed": 10.0
 }, {
@@ -655,7 +655,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_30don")
 }],
-"loop": true,
+"loop": false,
 "name": &"Death-North",
 "speed": 10.0
 }, {
@@ -690,7 +690,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_egg1o")
 }],
-"loop": true,
+"loop": false,
 "name": &"Death-Right",
 "speed": 10.0
 }, {
@@ -725,7 +725,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_73tje")
 }],
-"loop": true,
+"loop": false,
 "name": &"Death-South",
 "speed": 10.0
 }, {
@@ -915,9 +915,11 @@ radius = 71.00704
 script = ExtResource("1_qmdr4")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=103503351]
+position = Vector2(-1, 4)
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_dlgmq")
-animation = &"Attack-Right"
+animation = &"Attack-South"
+frame_progress = 0.23613276
 speed_scale = 0.8
 
 [node name="hitbox" type="CollisionShape2D" parent="." unique_id=726436287]

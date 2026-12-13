@@ -156,7 +156,7 @@ scale = Vector2(1.6718749, 1.5843749)
 sprite_frames = SubResource("SpriteFrames_6qpeh")
 animation = &"death"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1828323756]
+[node name="hitbox" type="CollisionShape2D" parent="." unique_id=1828323756]
 shape = SubResource("RectangleShape2D_adsw7")
 
 [node name="Attack" type="Area2D" parent="." unique_id=1530950542]
@@ -174,4 +174,9 @@ shape = SubResource("CircleShape2D_s2lif")
 [node name="Healthbar" parent="." unique_id=680834237 instance=ExtResource("5_x8w73")]
 position = Vector2(-12, -31)
 
-[node name="Timer" type="Timer" parent="." unique_id=1852482615]
+[node name="Fallen" type="Timer" parent="." unique_id=1852482615]
+
+[connection signal="body_exited" from="Attack" to="." method="_on_attack_body_exited"]
+[connection signal="body_entered" from="Wander" to="." method="_on_wander_body_entered"]
+[connection signal="body_exited" from="Wander" to="." method="_on_wander_body_exited"]
+[connection signal="timeout" from="Fallen" to="." method="_on_timer_timeout"]
