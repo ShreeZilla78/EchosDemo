@@ -12,4 +12,4 @@ func write_savefile() -> void:
 func load_savefile() -> Resource:
 	if ResourceLoader.exists(SAVE_GAME_PATH):
 		return load(SAVE_GAME_PATH)
-	return null
+	return SaveGame.new()
