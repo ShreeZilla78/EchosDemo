@@ -82,7 +82,6 @@ func _process(_delta: float) -> void:
 
 		BobState.FALLEN:
 			velocity = Vector2.ZERO
-			fallen()
 			
 		BobState.DEAD:
 			die()
@@ -111,8 +110,8 @@ func take_damage(damage: int, attacker_position: Vector2) -> void:
 		
 		is_knocked_back = true
 
-	# if health % 3 == 0:
-	# 	current_state = BobState.FALLEN
+	if health % 3 == 0:
+		fallen()
 	
 
 
@@ -134,12 +133,14 @@ func die() -> void:
 	animated_sprite_2d.play("death")
 	velocity = Vector2.ZERO
 	$hitbox.set_deferred("disabled", true)
-	$Attack.set_deferred("disabled", true)
-	$Wander/CollisionShape2D.set_deferred("disabled", true)
+	$Attack.set_deferred("monitoring", true)
+	$Wander/CollisionShape2D.set_deferred("monitoring", true)
 	await animated_sprite_2d.animation_finished
 	health_bar.queue_free()
 
 func fallen() -> void:
+	current_state = BobState.FALLEN
+	velocity = Vector2.ZERO
 	Fallen_timer.start(1.5)
 
 
