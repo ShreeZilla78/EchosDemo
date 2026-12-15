@@ -15,6 +15,7 @@ var is_attacking: bool = false
 var player: Node2D = null
 var in_range: bool = false
 var SPEED: float = 200.0
+var is_knocked_back: bool = false
 
 
 var current_state: BobState = BobState.IDLE
@@ -97,10 +98,22 @@ func take_damage(damage: int, attacker_position: Vector2) -> void:
 
 	health -= damage
 	health_bar.update_health_bar(maxi(health, 0), MAX_HEALTH)
-	# if health % 3 == 0:
-	# 	current_state = BobState.FALLEN
+
 	if health <= 0:
 		current_state = BobState.DEAD
+	else:
+		var knockback_direction = (global_position - attacker_position).normalized()
+
+		if knockback_direction == Vector2.ZERO:
+			knockback_direction = Vector2.RIGHT
+	
+		velocity = knockback_direction * KNOCKBACK_FORCE
+		
+		is_knocked_back = true
+
+	# if health % 3 == 0:
+	# 	current_state = BobState.FALLEN
+	
 
 
 func _check_overlaps() -> Node2D:

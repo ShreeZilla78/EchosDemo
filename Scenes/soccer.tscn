@@ -337,7 +337,6 @@ tile_set = SubResource("TileSet_3hoaa")
 
 [node name="player" parent="Environment" unique_id=440439963 instance=ExtResource("2_ujywx")]
 position = Vector2(319, 182.5)
-FRICTION = null
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1422358562]
 
@@ -360,7 +359,6 @@ position = Vector2(2994, 2691)
 [node name="BOB" parent="Enemies" unique_id=603569050 instance=ExtResource("10_ru012")]
 y_sort_enabled = true
 position = Vector2(4424.9995, 2315)
-scale = Vector2(6.55, 6.55)
 
 [node name="Exit" type="Area2D" parent="." unique_id=80871674]
 visible = false

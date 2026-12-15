@@ -140,10 +140,10 @@ animations = [{
 size = Vector2(22, 40)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gksmm"]
-radius = 76.02631
+radius = 125.06398
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_s2lif"]
-radius = 217.08293
+radius = 337.0015
 
 [node name="BOB" type="CharacterBody2D" unique_id=603569050]
 script = ExtResource("1_tixqd")
@@ -151,10 +151,9 @@ script = ExtResource("1_tixqd")
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=202004741]
 modulate = Color(1.825, 0.817, 0.684, 1)
 y_sort_enabled = true
-position = Vector2(0, -11.687498)
-scale = Vector2(1.6718749, 1.5843749)
+scale = Vector2(4.044271, 4.010937)
 sprite_frames = SubResource("SpriteFrames_6qpeh")
-animation = &"death"
+animation = &"idle"
 
 [node name="hitbox" type="CollisionShape2D" parent="." unique_id=1828323756]
 shape = SubResource("RectangleShape2D_adsw7")
