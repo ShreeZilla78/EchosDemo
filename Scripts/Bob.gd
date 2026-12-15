@@ -100,12 +100,12 @@ func take_damage() -> void:
 
 
 func _check_overlaps() -> Node2D:
-	var attack_area: Area2D = $AttackArea
-	var overlapping_bodies: Array = attack_area.get_overlapping_bodies()
-	
-	# for body in overlapping_bodies:
-	# 	if body is Player:
-	# 		return body
+	var overlapping: Array[Node2D] = $Attack_Area.get_overlapping_bodies()
+	if overlapping.is_empty():
+		return null
+	for node: Node2D in overlapping:
+		if node.name == "player":
+			return node
 	
 	return null
 
