@@ -91,10 +91,14 @@ func _process(_delta: float) -> void:
 # Attack Logic
 #-----------------------------------------------
 
-func take_damage() -> void:
-	health -= attack_damage
-	if health % 3 == 0:
-		current_state = BobState.FALLEN
+func take_damage(damage: int, attacker_position: Vector2) -> void:
+	if is_dead:
+		return
+
+	health -= damage
+	health_bar.update_health_bar(maxi(health, 0), MAX_HEALTH)
+	# if health % 3 == 0:
+	# 	current_state = BobState.FALLEN
 	if health <= 0:
 		current_state = BobState.DEAD
 
@@ -114,7 +118,7 @@ func die() -> void:
 	if is_dead:
 		return
 	is_dead = true
-	animated_sprite_2d.play("dead")
+	animated_sprite_2d.play("death")
 	velocity = Vector2.ZERO
 	$hitbox.set_deferred("disabled", true)
 	$Attack.set_deferred("disabled", true)

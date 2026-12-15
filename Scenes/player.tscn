@@ -236,6 +236,7 @@ size = Vector2(21.538849, 35.062656)
 [node name="Player" type="CharacterBody2D" unique_id=663727685]
 slide_on_ceiling = false
 script = ExtResource("1_4flbx")
+SPEED = 250.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1597091494]
 position = Vector2(2.187505, -19.53125)

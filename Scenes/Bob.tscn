@@ -174,7 +174,10 @@ position = Vector2(-12, -31)
 
 [node name="Fallen" type="Timer" parent="." unique_id=1852482615]
 
+[node name="Attack2" type="Timer" parent="." unique_id=1871799370]
+
+[connection signal="body_entered" from="Attack" to="." method="_on_attack_body_entered"]
 [connection signal="body_exited" from="Attack" to="." method="_on_attack_body_exited"]
 [connection signal="body_entered" from="Wander" to="." method="_on_wander_body_entered"]
 [connection signal="body_exited" from="Wander" to="." method="_on_wander_body_exited"]
-[connection signal="timeout" from="Fallen" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Fallen" to="." method="_on_fallen_timeout"]
