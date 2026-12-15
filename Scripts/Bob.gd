@@ -3,7 +3,7 @@ extends CharacterBody2D
 class_name Bob
 # Called when the node enters the scene tree for the first time.
 const MAX_HEALTH: int = 100
-const KNOCKBACK_FORCE: float = 85.0
+const KNOCKBACK_FORCE: float = 120.0
 
 
 
