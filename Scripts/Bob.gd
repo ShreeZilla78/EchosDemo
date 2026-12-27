@@ -1,178 +1,193 @@
 extends CharacterBody2D
-
 class_name Bob
-# Called when the node enters the scene tree for the first time.
+
+enum BobState {
+	IDLE,    # no player nearby
+	CHASE,   # player inside Wander area, outside Attack area
+	ATTACK,  # player inside Attack area
+	FALLEN,  # staggered/stunned after taking several hits
+	DEAD,
+}
+
 const MAX_HEALTH: int = 100
-const KNOCKBACK_FORCE: float = 120.0
+const FRICTION: float = 600.0
 
-
+@export var speed: float = 150.0
+@export var attack_damage: int = 10
+@export var attack_cooldown: float = 1.5
+## Knockback Bob applies to the player. player.gd ends knockback below 250, so keep it above that.
+@export var player_knockback: float = 400.0
+## Knockback Bob receives when hit.
+@export var received_knockback: float = 300.0
+## Bob staggers (FALLEN) every (number of) hits he survives.
+@export var hits_per_stagger: int = 3
+@export var fallen_duration: float = 1.5
 
 var health: int = MAX_HEALTH
-var is_dead: bool = false
-var strength: int = 15
-var charge_direction: Vector2 = Vector2.RIGHT
-var is_attacking: bool = false
+var current_state: BobState = BobState.IDLE
 var player: Node2D = null
 var in_range: bool = false
-var SPEED: float = 200.0
-var is_knocked_back: bool = false
-
-
-var current_state: BobState = BobState.IDLE
-
+var can_attack: bool = true
+var hits_taken: int = 0
+var knockback: Vector2 = Vector2.ZERO
 
 @onready var health_bar: Node2D = $Healthbar
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D2
-@onready var Fallen_timer: Timer = $Fallen
-@onready var Attack_timer: Timer = $Attack2
+@onready var fallen_timer: Timer = $Fallen
+@onready var attack_timer: Timer = $Attack2
 
-
-# @export var state: BobState = BobState.IDLE
-@export var attack_range: float = 50.0
-@export var attack_cooldown: float = 1.5
-@export var attack_damage: int = 10
 
 func _ready() -> void:
+	animated_sprite_2d.play("idle")
 
 
-	if not is_dead:
-		animated_sprite_2d.play("idle")
-	pass # Replace with function body.
+func _physics_process(delta: float) -> void:
+	if current_state == BobState.DEAD:
+		return
 
-enum BobState {
-	IDLE,
-	WANDER,
-	ATTACK,
-	DEAD,
-	FALLEN,
-	CHARGE_START,
-	CHARGE_END,
-}
+	knockback = knockback.move_toward(Vector2.ZERO, FRICTION * delta)
 
-
-
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
 	match current_state:
-		BobState.IDLE:
-			animated_sprite_2d.play("idle")
-			SPEED = 150
-			var rng = RandomNumberGenerator.new()
-			var random_offset = Vector2(rng.randf_range(-10, 10), rng.randf_range(-10, 10))
+		BobState.IDLE, BobState.FALLEN:
+			velocity = knockback
+		BobState.CHASE:
+			velocity = _direction_to_player() * speed + knockback
 		BobState.ATTACK:
-			if player != null and not is_dead and in_range and not is_attacking:
-				player.take_damage(attack_damage, position, KNOCKBACK_FORCE)
-				var direction: Vector2 = (player.global_position - global_position).normalized()
-				charge_direction = direction
-				velocity = direction * SPEED
-				is_attacking = true
-				# animated_sprite_2d.play("attack")
-				Attack_timer.start(attack_cooldown)
-				
-			move_and_slide()
-		BobState.WANDER:
-			if player != null and not is_dead and not in_range:
-				animated_sprite_2d.play("run")
-				var direction: Vector2 = (player.global_position - global_position).normalized()
-				charge_direction = direction
-				velocity = direction * SPEED
-				move_and_slide()
+			velocity = knockback
+			if can_attack:
+				_attack()
 
-		BobState.FALLEN:
-			velocity = Vector2.ZERO
-			
-		BobState.DEAD:
-			die()
-			
+	move_and_slide()
+	_update_animation()
+
 
 #-----------------------------------------------
-# Attack Logic
+# Combat
 #-----------------------------------------------
+
+func _attack() -> void:
+	if not is_instance_valid(player):
+		return
+	player.take_damage(attack_damage, global_position, player_knockback)
+	can_attack = false
+	attack_timer.start(attack_cooldown)
+
 
 func take_damage(damage: int, attacker_position: Vector2) -> void:
-	if is_dead:
+	if current_state == BobState.DEAD:
 		return
 
 	health -= damage
 	health_bar.update_health_bar(maxi(health, 0), MAX_HEALTH)
 
 	if health <= 0:
-		current_state = BobState.DEAD
-	else:
-		var knockback_direction = (global_position - attacker_position).normalized()
-
-		if knockback_direction == Vector2.ZERO:
-			knockback_direction = Vector2.RIGHT
-	
-		velocity = knockback_direction * KNOCKBACK_FORCE
-		
-		is_knocked_back = true
-
-	if health % 3 == 0:
-		fallen()
-	
-
-
-func _check_overlaps() -> Node2D:
-	var overlapping: Array[Node2D] = $Attack_Area.get_overlapping_bodies()
-	if overlapping.is_empty():
-		return null
-	for node: Node2D in overlapping:
-		if node.name == "player":
-			return node
-	
-	return null
-
-
-func die() -> void:
-	if is_dead:
+		die()
 		return
-	is_dead = true
-	animated_sprite_2d.play("death")
-	velocity = Vector2.ZERO
-	$hitbox.set_deferred("disabled", true)
-	$Attack.set_deferred("monitoring", true)
-	$Wander/CollisionShape2D.set_deferred("monitoring", true)
-	await animated_sprite_2d.animation_finished
-	health_bar.queue_free()
+
+	var knockback_direction := attacker_position.direction_to(global_position)
+	if knockback_direction == Vector2.ZERO:
+		knockback_direction = Vector2.RIGHT
+	knockback = knockback_direction * received_knockback
+
+	hits_taken += 1
+	if hits_taken % hits_per_stagger == 0:
+		fallen()
+
 
 func fallen() -> void:
 	current_state = BobState.FALLEN
+	fallen_timer.start(fallen_duration)
+
+
+func die() -> void:
+	current_state = BobState.DEAD
 	velocity = Vector2.ZERO
-	Fallen_timer.start(1.5)
+	knockback = Vector2.ZERO
+	fallen_timer.stop()
+	attack_timer.stop()
+	$hitbox.set_deferred("disabled", true)
+	$Attack.set_deferred("monitoring", false)
+	$Wander.set_deferred("monitoring", false)
+	health_bar.hide()
+	animated_sprite_2d.play("death")
+	# Bob's corpse stays in the level. Add `queue_free()` after this await to remove him instead.
+	await animated_sprite_2d.animation_finished
+
+
+#-----------------------------------------------
+# Helpers
+#-----------------------------------------------
+
+## Picks the right state from what Bob currently knows about the player.
+## Never leaves FALLEN or DEAD; those end on their own.
+func _update_state() -> void:
+	if current_state == BobState.DEAD or current_state == BobState.FALLEN:
+		return
+	if not is_instance_valid(player):
+		current_state = BobState.IDLE
+	elif in_range:
+		current_state = BobState.ATTACK
+	else:
+		current_state = BobState.CHASE
+
+
+func _direction_to_player() -> Vector2:
+	if not is_instance_valid(player):
+		return Vector2.ZERO
+	return global_position.direction_to(player.global_position)
+
+
+func _update_animation() -> void:
+	if current_state == BobState.CHASE:
+		animated_sprite_2d.play("run")
+	else:
+		animated_sprite_2d.play("idle")
+
+	var facing := _direction_to_player().x
+	if facing != 0.0:
+		animated_sprite_2d.flip_h = facing < 0.0
+
+
+func _is_player(body: Node2D) -> bool:
+	return body.name == "player"
 
 
 #-----------------------------------------------
 # Signal Callbacks
 #-----------------------------------------------
 
+func _on_wander_body_entered(body: Node2D) -> void:
+	if _is_player(body):
+		player = body
+		_update_state()
+
+
+func _on_wander_body_exited(body: Node2D) -> void:
+	if body == player:
+		player = null
+		in_range = false
+		_update_state()
+
 
 func _on_attack_body_entered(body: Node2D) -> void:
-	if body.name == "player" and not is_dead:
-		in_range = true
-		current_state = BobState.ATTACK
-
-
-func _on_wander_body_entered(body: Node2D) -> void:
-	if body.name == "player" and not is_dead:
+	if _is_player(body):
 		player = body
-		current_state = BobState.WANDER
+		in_range = true
+		_update_state()
 
 
 func _on_attack_body_exited(body: Node2D) -> void:
-	current_state = BobState.WANDER
-	in_range = false
+	if _is_player(body):
+		in_range = false
+		_update_state()
 
-func _on_wander_body_exited(body: Node2D) -> void:
-	player = null
-	current_state = BobState.IDLE
 
 func _on_fallen_timeout() -> void:
-	current_state = BobState.ATTACK
-	# allow_attack = true
+	if current_state != BobState.FALLEN:
+		return
+	current_state = BobState.IDLE
+	_update_state()
 
 
 func _on_attack_2_timeout() -> void:
-	is_attacking = false
+	can_attack = true

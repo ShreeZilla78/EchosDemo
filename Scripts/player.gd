@@ -121,7 +121,6 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 	# if is_instance_valid(enemy) and enemy.name.begins_with("Termite"):
 	if is_instance_valid(enemy) and enemy.has_method("take_damage"):
 		enemy.take_damage(strength, global_position)
-	enemy = null
 
 
 func _on_hitbox_body_exited(body: Node2D) -> void:
