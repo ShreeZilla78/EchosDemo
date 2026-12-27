@@ -30,6 +30,8 @@ func _ready() -> void:
 	update_hitbox_offset()
 
 func _physics_process(delta: float) -> void:
+	print("FPS %d" % Engine.get_frames_per_second())
+
 	if is_dead:
 		velocity = Vector2.ZERO
 		die()

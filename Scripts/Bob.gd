@@ -72,7 +72,6 @@ func _attack() -> void:
 	can_attack = false
 	attack_timer.start(attack_cooldown)
 
-
 func take_damage(damage: int, attacker_position: Vector2) -> void:
 	if current_state == BobState.DEAD:
 		return
@@ -121,12 +120,15 @@ func die() -> void:
 ## Picks the right state from what Bob currently knows about the player.
 ## Never leaves FALLEN or DEAD; those end on their own.
 func _update_state() -> void:
+	var player_inside: Node2D = _check_overlaps()
+	if player_inside != null:
+		current_state = BobState.ATTACK
+		return
+	
 	if current_state == BobState.DEAD or current_state == BobState.FALLEN:
 		return
 	if not is_instance_valid(player):
 		current_state = BobState.IDLE
-	elif in_range:
-		current_state = BobState.ATTACK
 	else:
 		current_state = BobState.CHASE
 
@@ -181,13 +183,22 @@ func _on_attack_body_exited(body: Node2D) -> void:
 		in_range = false
 		_update_state()
 
+# Check if the player is inside of our attack area
+func _check_overlaps() -> Node2D:
+	var overlapping: Array[Node2D] = $Attack.get_overlapping_bodies()
+	if overlapping.is_empty():
+		return null
+	for node: Node2D in overlapping:
+		if node.name == "player":
+			return node
+	
+	return null
 
 func _on_fallen_timeout() -> void:
 	if current_state != BobState.FALLEN:
 		return
 	current_state = BobState.IDLE
 	_update_state()
-
 
 func _on_attack_2_timeout() -> void:
 	can_attack = true
