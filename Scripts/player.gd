@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @export var SPEED: float = 400.0
-@export var MAX_HEALTH: int = 100
+@export var MAX_HEALTH: int = 30
 const SORT_FEET_OFFSET: float = 21.5
 
 var health: int = MainMaps.save_game.player_stats.health
@@ -28,9 +28,11 @@ func _ready() -> void:
 	go_to_position(MainMaps.last_checkpoint)
 	
 	update_hitbox_offset()
+	
+	health_bar.update_health_bar(health, MAX_HEALTH)
 
 func _physics_process(delta: float) -> void:
-	print("FPS %d" % Engine.get_frames_per_second())
+	#print("FPS %d" % Engine.get_frames_per_second())
 
 	if is_dead:
 		velocity = Vector2.ZERO
@@ -123,7 +125,6 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 	# if is_instance_valid(enemy) and enemy.name.begins_with("Termite"):
 	if is_instance_valid(enemy) and enemy.has_method("take_damage"):
 		enemy.take_damage(strength, global_position)
-
 
 func _on_hitbox_body_exited(body: Node2D) -> void:
 	if enemy == body:
