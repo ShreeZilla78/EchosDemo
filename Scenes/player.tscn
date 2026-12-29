@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dce87ynis0iu0"]
 
-[ext_resource type="Script" uid="uid://dop7yyrcrh8j3" path="res://Scripts/player.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://dop7yyrcrh8j3" path="res://Scripts/Player/player.gd" id="1_4flbx"]
 [ext_resource type="Texture2D" uid="uid://cnkee5wvjv8eu" path="res://Assets/Adam-Sheet.png" id="2_cvnsp"]
 [ext_resource type="PackedScene" uid="uid://tqqh5nethot3" path="res://Scenes/healthbar.tscn" id="3_6t5aa"]
 
@@ -236,7 +236,6 @@ size = Vector2(21.538849, 35.062656)
 [node name="Player" type="CharacterBody2D" unique_id=663727685]
 slide_on_ceiling = false
 script = ExtResource("1_4flbx")
-SPEED = 250.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1597091494]
 position = Vector2(2.187505, -19.53125)
