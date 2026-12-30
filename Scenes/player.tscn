@@ -266,6 +266,10 @@ shape = SubResource("RectangleShape2D_cvnsp")
 position = Vector2(-21.000002, -73.00001)
 scale = Vector2(2.25, 2.25)
 
+[node name="Timer" type="Timer" parent="." unique_id=2004451474]
+wait_time = 0.15
+
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
 [connection signal="body_exited" from="Hitbox" to="." method="_on_hitbox_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

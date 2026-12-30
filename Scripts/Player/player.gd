@@ -10,8 +10,16 @@ var strength: int = MainMaps.save_game.player_stats.strength
 var enemy = MainMaps.save_game.player_stats.enemy
 var is_dead: bool = MainMaps.save_game.player_stats.is_dead
 
+@export var DASH_SPEED: float = 1200.0
+@export var DASH_TIME: float = 0.15
+@export var DASH_COOLDOWN: float = 1
+var dash_unlocked: bool = false
+var dash_time_left: float = 0.0
+var dash_cooldown_left: float = 0.0
+
 var hitbox_offset: Vector2
 var is_attacking: bool = false
+var allow_attack: bool = true
 
 @export var FRICTION: float = 400.0
 var is_knocked_back: bool = false
@@ -19,6 +27,7 @@ var is_knocked_back: bool = false
 @onready var hitbox: Area2D = $Hitbox
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var health_bar: Node2D = $Healthbar
+@onready var attack_timer: Timer = $Timer
 
 func _ready() -> void:
 	# The player's root now sits at the feet for correct tree sorting.
@@ -41,8 +50,20 @@ func _physics_process(delta: float) -> void:
 		
 	if Input.is_action_just_pressed("Save Game"):
 		MainMaps.save_game.player_stats.update_save(MAX_HEALTH, health, last_direction, strength, enemy, is_dead)
-		
-	if Input.is_action_just_pressed("attack") and not is_attacking:
+	
+	dash_cooldown_left -= delta
+	if dash_unlocked and not is_attacking and not is_knocked_back and dash_cooldown_left <= 0.0 and Input.is_action_just_pressed("dash"):
+		dash_time_left = DASH_TIME
+		dash_cooldown_left = DASH_COOLDOWN
+
+	if dash_time_left > 0.0:
+		dash_time_left -= delta
+		velocity = last_direction.normalized() * DASH_SPEED
+		animation("walk", last_direction)
+		move_and_slide()
+		return
+	
+	if Input.is_action_just_pressed("attack") and allow_attack:
 		attack()
 
 	if is_attacking and not is_knocked_back:
@@ -117,14 +138,23 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 	if body.has_method("take_damage"):
 		enemy = body
 	
-
 func _on_animated_sprite_2d_animation_finished() -> void:
 	if not is_attacking:
 		return
 	is_attacking = false
-	# if is_instance_valid(enemy) and enemy.name.begins_with("Termite"):
-	if is_instance_valid(enemy) and enemy.has_method("take_damage"):
-		enemy.take_damage(strength, global_position)
+
+	if allow_attack:
+		if is_instance_valid(enemy) and enemy.has_method("take_damage"):
+			enemy.take_damage(strength, global_position)
+			
+		attack_timer.start(0.5)
+		allow_attack = false
+		
+	return
+	
+func _on_timer_timeout():
+	allow_attack = true
+	attack_timer.stop()
 
 func _on_hitbox_body_exited(body: Node2D) -> void:
 	if enemy == body:

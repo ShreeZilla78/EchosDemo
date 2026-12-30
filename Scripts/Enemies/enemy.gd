@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+@export var is_boss = false
+
 const SPEED = 100.0
 const MAX_HEALTH = 20
 
@@ -23,6 +25,9 @@ const APPLIED_KNOCKBACK: int = 400
 
 func _ready() -> void:
 	animated_sprite_2d.play("idle")
+	
+	if not is_boss:
+		add_to_group("basic_enemies")
 
 func _physics_process(delta: float) -> void:
 	if not is_alive:
@@ -51,7 +56,7 @@ func _physics_process(delta: float) -> void:
 		animated_sprite_2d.play("idle")
 		
 		if allow_attack:
-			player_inside.take_damage(strength, position, APPLIED_KNOCKBACK)
+			player_inside.take_damage(strength, global_position, APPLIED_KNOCKBACK)
 			
 			timer.start(0.5)
 			allow_attack = false
@@ -84,12 +89,17 @@ func take_damage(amount: int, attacker_position: Vector2) -> void:
 		is_knocked_back = true
 
 func _die() -> void:
+	remove_from_group("basic_enemies")
+	
 	is_alive = false
 	velocity = Vector2.ZERO
+	
 	$hitbox.set_deferred("disabled", true)
 	$Wander/CollisionShape2D.set_deferred("disabled", true)
+	
 	animated_sprite_2d.play("death")
 	await animated_sprite_2d.animation_finished
+	
 	queue_free()
 
 func _on_wander_body_entered(body: Node2D) -> void:

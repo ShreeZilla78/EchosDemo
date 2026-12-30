@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://bd004tssj3l46" path="res://Assets/Pixel Crawler - Free Pack/Environment/Props/Static/Shadows.png" id="6_8jtpv"]
 [ext_resource type="Script" uid="uid://cwoqeg1jwbiqr" path="res://Scripts/Game/spawn_point.gd" id="10_6fp7e"]
 [ext_resource type="PackedScene" uid="uid://s8yj68oq0vde" path="res://Scenes/sol_helios.tscn" id="10_ru012"]
+[ext_resource type="Script" uid="uid://bjs43o31man1y" path="res://Scripts/Game/tutorial.gd" id="12_e6e7t"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_8jtpv"]
 metadata/_preview_in_3d_space_ = true
@@ -373,5 +374,10 @@ script = ExtResource("10_6fp7e")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnPoint" unique_id=490895064]
 scale = Vector2(2.5, 2.5)
 shape = SubResource("CircleShape2D_e6e7t")
+
+[node name="Tutorial" type="Node" parent="." unique_id=601351031 node_paths=PackedStringArray("player", "boss")]
+script = ExtResource("12_e6e7t")
+player = NodePath("../Environment/player")
+boss = NodePath("../Sol Helios")
 
 [connection signal="body_entered" from="SpawnPoint" to="SpawnPoint" method="_on_body_entered"]
