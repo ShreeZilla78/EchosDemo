@@ -1,63 +1,57 @@
 extends CharacterBody2D
 class_name Sol
 
+## Sol Helios is a stationary boss: he never moves and is never knocked back.
+
 enum SolState {
-	IDLE,    # no player nearby
-	CHASE,   # player inside Wander area, outside Attack area
+	IDLE,    # player not in attack range
 	ATTACK,  # player inside Attack area
 	FALLEN,  # staggered/stunned after taking several hits
 	DEAD,
 }
 
 const MAX_HEALTH: int = 100
-const FRICTION: float = 600.0
 
-@export var speed: float = 150.0
 @export var attack_damage: int = 10
 @export var attack_cooldown: float = 1.5
-## Knockback Bob applies to the player. player.gd ends knockback below 250, so keep it above that.
+## Knockback Sol applies to the player. player.gd ends knockback below 250, so keep it above that.
 @export var player_knockback: float = 400.0
-## Knockback Bob receives when hit.
-@export var received_knockback: float = 300.0
-## Bob staggers (FALLEN) every (number of) hits he survives.
+## Sol staggers (FALLEN) every (number of) hits he survives.
 @export var hits_per_stagger: int = 3
 @export var fallen_duration: float = 1.5
 
 var health: int = MAX_HEALTH
 var current_state: SolState = SolState.IDLE
 var player: Node2D = null
-var in_range: bool = false
 var can_attack: bool = true
 var hits_taken: int = 0
-var knockback: Vector2 = Vector2.ZERO
 
 @onready var health_bar: Node2D = $Healthbar
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-#@onready var fallen_timer: Timer = $Fallen
-#@onready var attack_timer: Timer = $Attack2
+## Optional: add an Area2D named "Attack" to the scene so Sol can hit the player.
+@onready var attack_area: Area2D = get_node_or_null("Attack")
+
+var fallen_timer: Timer
+var attack_timer: Timer
 
 
 func _ready() -> void:
-	animated_sprite_2d.play("idle")
+	fallen_timer = _make_timer(_on_fallen_timeout)
+	attack_timer = _make_timer(_on_attack_timer_timeout)
 
-func _physics_process(delta: float) -> void:
-	if current_state == SolState.DEAD:
-		return
+	if attack_area:
+		attack_area.body_entered.connect(_on_attack_body_entered)
+		attack_area.body_exited.connect(_on_attack_body_exited)
+	else:
+		push_warning("Sol Helios has no 'Attack' Area2D, so he cannot attack the player.")
 
-	knockback = knockback.move_toward(Vector2.ZERO, FRICTION * delta)
+	_play("idle")
 
-	match current_state:
-		SolState.IDLE, SolState.FALLEN:
-			velocity = knockback
-		SolState.CHASE:
-			velocity = _direction_to_player() * speed + knockback
-		SolState.ATTACK:
-			velocity = knockback
-			if can_attack:
-				_attack()
 
-	move_and_slide()
-	_update_animation()
+func _physics_process(_delta: float) -> void:
+	if current_state == SolState.ATTACK and can_attack:
+		_attack()
+	_update_facing()
 
 
 #-----------------------------------------------
@@ -69,9 +63,11 @@ func _attack() -> void:
 		return
 	player.take_damage(attack_damage, global_position, player_knockback)
 	can_attack = false
-	#attack_timer.start(attack_cooldown)
+	attack_timer.start(attack_cooldown)
 
-func take_damage(damage: int, attacker_position: Vector2) -> void:
+
+## attacker_position is kept so the player's attack code can call this like any other enemy.
+func take_damage(damage: int, _attacker_position: Vector2) -> void:
 	if current_state == SolState.DEAD:
 		return
 
@@ -82,11 +78,6 @@ func take_damage(damage: int, attacker_position: Vector2) -> void:
 		die()
 		return
 
-	var knockback_direction := attacker_position.direction_to(global_position)
-	if knockback_direction == Vector2.ZERO:
-		knockback_direction = Vector2.RIGHT
-	knockback = knockback_direction * received_knockback
-
 	hits_taken += 1
 	if hits_taken % hits_per_stagger == 0:
 		fallen()
@@ -94,104 +85,85 @@ func take_damage(damage: int, attacker_position: Vector2) -> void:
 
 func fallen() -> void:
 	current_state = SolState.FALLEN
-	#fallen_timer.start(fallen_duration)
+	fallen_timer.start(fallen_duration)
 
 
 func die() -> void:
 	current_state = SolState.DEAD
-	velocity = Vector2.ZERO
-	knockback = Vector2.ZERO
-	#fallen_timer.stop()
-	#attack_timer.stop()
+	fallen_timer.stop()
+	attack_timer.stop()
 	$hitbox.set_deferred("disabled", true)
-	$Attack.set_deferred("monitoring", false)
-	$Wander.set_deferred("monitoring", false)
+	if attack_area:
+		attack_area.set_deferred("monitoring", false)
 	health_bar.hide()
-	animated_sprite_2d.play("death")
-	# Bob's corpse stays in the level. Add `queue_free()` after this await to remove him instead.
-	await animated_sprite_2d.animation_finished
+	if animated_sprite_2d.sprite_frames.has_animation("death"):
+		animated_sprite_2d.play("death")
+		await animated_sprite_2d.animation_finished
+	# Sol's body stays in the level. Add `queue_free()` here to remove him instead.
 
 
 #-----------------------------------------------
 # Helpers
 #-----------------------------------------------
 
-## Picks the right state from what Bob currently knows about the player.
+## Picks ATTACK or IDLE from whether the player is in the Attack area.
 ## Never leaves FALLEN or DEAD; those end on their own.
 func _update_state() -> void:
-	var player_inside: Node2D = _check_overlaps()
-	if player_inside != null:
-		current_state = SolState.ATTACK
-		return
-	
 	if current_state == SolState.DEAD or current_state == SolState.FALLEN:
 		return
-	if not is_instance_valid(player):
-		current_state = SolState.IDLE
-	else:
-		current_state = SolState.CHASE
+	player = _check_overlaps()
+	current_state = SolState.ATTACK if player != null else SolState.IDLE
 
 
-func _direction_to_player() -> Vector2:
-	if not is_instance_valid(player):
-		return Vector2.ZERO
-	return global_position.direction_to(player.global_position)
-
-
-func _update_animation() -> void:
-	if current_state == SolState.CHASE:
-		animated_sprite_2d.play("run")
-	else:
-		animated_sprite_2d.play("idle")
-
-	var facing := _direction_to_player().x
+## Sol doesn't move, but he still turns to face the player.
+func _update_facing() -> void:
+	if current_state == SolState.DEAD or not is_instance_valid(player):
+		return
+	var facing := player.global_position.x - global_position.x
 	if facing != 0.0:
 		animated_sprite_2d.flip_h = facing < 0.0
+
+
+func _play(anim: StringName) -> void:
+	if animated_sprite_2d.sprite_frames.has_animation(anim):
+		animated_sprite_2d.play(anim)
+
+
+func _make_timer(callback: Callable) -> Timer:
+	var timer := Timer.new()
+	timer.one_shot = true
+	timer.timeout.connect(callback)
+	add_child(timer)
+	return timer
 
 
 func _is_player(body: Node2D) -> bool:
 	return body.name == "player"
 
 
+## Returns the player if they're inside the Attack area, otherwise null.
+func _check_overlaps() -> Node2D:
+	if attack_area == null:
+		return null
+	for node: Node2D in attack_area.get_overlapping_bodies():
+		if _is_player(node):
+			return node
+	return null
+
+
 #-----------------------------------------------
 # Signal Callbacks
 #-----------------------------------------------
 
-func _on_wander_body_entered(body: Node2D) -> void:
-	if _is_player(body):
-		player = body
-		_update_state()
-
-
-func _on_wander_body_exited(body: Node2D) -> void:
-	if body == player:
-		player = null
-		in_range = false
-		_update_state()
-
-
 func _on_attack_body_entered(body: Node2D) -> void:
 	if _is_player(body):
-		player = body
-		in_range = true
 		_update_state()
 
 
 func _on_attack_body_exited(body: Node2D) -> void:
 	if _is_player(body):
-		in_range = false
 		_update_state()
 
-# Check if the player is inside of our attack area
-func _check_overlaps() -> Node2D:
-	var overlapping: Array[Node2D] = $Attack.get_overlapping_bodies()
-	if overlapping.is_empty():
-		return null
-	for node: Node2D in overlapping:
-		if node.name == "player":
-			return node
-	
-	return null
 
 func _on_fallen_timeout() -> void:
 	if current_state != SolState.FALLEN:
@@ -199,5 +171,6 @@ func _on_fallen_timeout() -> void:
 	current_state = SolState.IDLE
 	_update_state()
 
-func _on_attack_2_timeout() -> void:
+
+func _on_attack_timer_timeout() -> void:
 	can_attack = true
