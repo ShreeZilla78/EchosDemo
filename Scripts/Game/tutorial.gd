@@ -5,13 +5,14 @@ extends Node
 @export var move_goal := 1.0               # seconds of walking before step 1 is done
 @export var boss_reached_distance := 250.0
 
-enum Step { MOVE, ATTACK, CLEAR, BOSS, DONE }
+enum Step { MOVE, ATTACK, CLEAR, DASH, DONE }
 
 var step := Step.MOVE
 var moved := 0.0
 var label := Label.new()
 var arrows := Node2D.new()
 
+var label_onscreen_time = 10.0		# label is on screen for 5 seconds
 
 func _ready() -> void:
 	# On-screen instruction text
@@ -32,7 +33,6 @@ func _ready() -> void:
 
 	_set_step(Step.MOVE)
 
-
 func _process(delta: float) -> void:
 	if not is_instance_valid(player):
 		return
@@ -49,16 +49,28 @@ func _process(delta: float) -> void:
 		Step.CLEAR:
 			if _enemies().is_empty():
 				player.set("dash_unlocked", true)
-				_set_step(Step.BOSS)
-		Step.BOSS:
-			if not is_instance_valid(boss) or player.global_position.distance_to(boss.global_position) <= boss_reached_distance:
+				_set_step(Step.DASH)
+			else:
+				hide_label(delta)
+		Step.DASH:
+			if Input.is_action_just_pressed("dash"):
 				_set_step(Step.DONE)
+			else:
+				hide_label(delta)
 
 	arrows.queue_redraw()
 
+func hide_label(delta: float):
+	label_onscreen_time -= delta
+	
+	if label_onscreen_time <= 0:
+		label.hide()
+		label_onscreen_time = 10.0
 
 func _set_step(new_step: Step) -> void:
 	step = new_step
+	label.show()
+	
 	match step:
 		Step.MOVE:
 			label.text = "Use WASD or the arrow keys to move"
@@ -66,8 +78,8 @@ func _set_step(new_step: Step) -> void:
 			label.text = "Walk up to an enemy and press SPACE to attack"
 		Step.CLEAR:
 			label.text = "Follow the arrows and defeat all the enemies!"
-		Step.BOSS:
-			label.text = "Dash unlocked! Press X to dash. Now find the boss."
+		Step.DASH:
+			label.text = "Dash unlocked! Press X to dash."
 		Step.DONE:
 			label.queue_free()
 
@@ -83,7 +95,7 @@ func _draw_arrows() -> void:
 	if step == Step.CLEAR:
 		for enemy in _enemies():
 			_draw_arrow(enemy.global_position, Color.YELLOW)
-	elif step == Step.BOSS and is_instance_valid(boss):
+	elif step == Step.DASH and is_instance_valid(boss):
 		_draw_arrow(boss.global_position, Color.RED)
 
 func _draw_arrow(target: Vector2, color: Color) -> void:

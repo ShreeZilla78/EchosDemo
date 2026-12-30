@@ -333,16 +333,16 @@ y_sort_enabled = true
 position = Vector2(914, 312)
 
 [node name="Termite2" parent="Enemies" unique_id=192872337 instance=ExtResource("3_kmtla")]
-position = Vector2(603, 3117)
+position = Vector2(1152, 3593)
 
 [node name="Termite3" parent="Enemies" unique_id=1964108028 instance=ExtResource("3_kmtla")]
-position = Vector2(549, 2783)
+position = Vector2(704, 2228)
 
 [node name="Termite4" parent="Enemies" unique_id=1415103793 instance=ExtResource("3_kmtla")]
 position = Vector2(2588, 1771)
 
 [node name="Termite5" parent="Enemies" unique_id=1679278119 instance=ExtResource("3_kmtla")]
-position = Vector2(2994, 2691)
+position = Vector2(3360, 3196)
 
 [node name="Sol Helios" parent="." unique_id=1954388289 instance=ExtResource("10_ru012")]
 position = Vector2(3957, 988)
