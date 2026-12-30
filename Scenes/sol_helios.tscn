@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://bur8dw47q45bc"]
+
+[ext_resource type="Texture2D" uid="uid://d3djmj0gsiblj" path="res://Assets/Boss/The Sun BIrd/Roc-Sheet.png" id="1_jocq6"]
+[ext_resource type="Script" uid="uid://drat7c5lu1q8o" path="res://Scripts/Enemies/sol_helios.gd" id="1_tpj7n"]
+[ext_resource type="PackedScene" uid="uid://tqqh5nethot3" path="res://Scenes/healthbar.tscn" id="3_kqc48"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jocq6"]
+radius = 6.0
+height = 54.66667
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kqc48"]
+atlas = ExtResource("1_jocq6")
+region = Rect2(0, 0, 192, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lldsq"]
+atlas = ExtResource("1_jocq6")
+region = Rect2(192, 0, 192, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t3ni7"]
+atlas = ExtResource("1_jocq6")
+region = Rect2(384, 0, 192, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pl8j3"]
+atlas = ExtResource("1_jocq6")
+region = Rect2(576, 0, 192, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_webyi"]
+atlas = ExtResource("1_jocq6")
+region = Rect2(768, 0, 192, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yqchb"]
+atlas = ExtResource("1_jocq6")
+region = Rect2(960, 0, 192, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k68et"]
+atlas = ExtResource("1_jocq6")
+region = Rect2(1152, 0, 192, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur40h"]
+atlas = ExtResource("1_jocq6")
+region = Rect2(1344, 0, 192, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b2m2l"]
+atlas = ExtResource("1_jocq6")
+region = Rect2(1536, 0, 192, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1k0gu"]
+atlas = ExtResource("1_jocq6")
+region = Rect2(1728, 0, 192, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ql8x"]
+atlas = ExtResource("1_jocq6")
+region = Rect2(1920, 0, 192, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nhone"]
+atlas = ExtResource("1_jocq6")
+region = Rect2(2112, 0, 192, 160)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tliiy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kqc48")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lldsq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t3ni7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pl8j3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_webyi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yqchb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k68et")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ur40h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b2m2l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1k0gu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ql8x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nhone")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="Sol Helios" type="CharacterBody2D" unique_id=626412049]
+script = ExtResource("1_tpj7n")
+
+[node name="hitbox" type="CollisionShape2D" parent="." unique_id=2113525925]
+position = Vector2(-1.5, 57)
+scale = Vector2(3.5, 3.5)
+shape = SubResource("CapsuleShape2D_jocq6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1784280006]
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_tliiy")
+animation = &"idle"
+
+[node name="Healthbar" parent="." unique_id=680834237 instance=ExtResource("3_kqc48")]
+position = Vector2(-76.00001, -236.00002)
+scale = Vector2(6.5, 6.5)

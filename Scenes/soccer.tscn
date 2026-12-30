@@ -9,8 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://dufr0wpe0pwxg" path="res://Scenes/Termite.tscn" id="3_kmtla"]
 [ext_resource type="Texture2D" uid="uid://tk1ihyvu6okt" path="res://Assets/Map/TilemapDemo.png" id="4_6fp7e"]
 [ext_resource type="Texture2D" uid="uid://bd004tssj3l46" path="res://Assets/Pixel Crawler - Free Pack/Environment/Props/Static/Shadows.png" id="6_8jtpv"]
-[ext_resource type="Script" uid="uid://cwoqeg1jwbiqr" path="res://Scripts/spawn_point.gd" id="10_6fp7e"]
-[ext_resource type="PackedScene" uid="uid://cju5arh5pkd10" path="res://Scenes/Bob.tscn" id="10_ru012"]
+[ext_resource type="Script" uid="uid://cwoqeg1jwbiqr" path="res://Scripts/Game/spawn_point.gd" id="10_6fp7e"]
+[ext_resource type="PackedScene" uid="uid://bur8dw47q45bc" path="res://Scenes/sol_helios.tscn" id="10_ru012"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_8jtpv"]
 metadata/_preview_in_3d_space_ = true
@@ -245,26 +245,13 @@ sources/0 = SubResource("TileSetAtlasSource_ccr1i")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ujywx"]
 size = Vector2(29.5, 234)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6qxtd"]
-size = Vector2(31, 1036)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_8jtpv"]
-size = Vector2(1059, 20)
-
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8jtpv"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6fp7e"]
-size = Vector2(2423, 88)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ru012"]
-size = Vector2(71.34668, 1428.152)
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_e6e7t"]
 
 [node name="Echos" type="Node2D" unique_id=2054396842]
 y_sort_enabled = true
 
 [node name="Lights" type="Node2D" parent="." unique_id=1400898309]
+visible = false
 
 [node name="CanvasModulate" type="CanvasModulate" parent="Lights" unique_id=1324208938]
 color = Color(0.39607844, 0.41960785, 0.5137255, 1)
@@ -356,9 +343,8 @@ position = Vector2(2588, 1771)
 [node name="Termite5" parent="Enemies" unique_id=1679278119 instance=ExtResource("3_kmtla")]
 position = Vector2(2994, 2691)
 
-[node name="BOB" parent="Enemies" unique_id=603569050 instance=ExtResource("10_ru012")]
-y_sort_enabled = true
-position = Vector2(4424.9995, 2315)
+[node name="Sol Helios" parent="." unique_id=1954388289 instance=ExtResource("10_ru012")]
+position = Vector2(4483, 2451)
 
 [node name="Exit" type="Area2D" parent="." unique_id=80871674]
 visible = false
@@ -368,53 +354,17 @@ position = Vector2(1295, 180)
 shape = SubResource("RectangleShape2D_ujywx")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1101794603]
+visible = false
 y_sort_enabled = true
 position = Vector2(31, -22)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1657973179]
-position = Vector2(177, 518)
-shape = SubResource("RectangleShape2D_6qxtd")
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=828953099]
+position = Vector2(152, 34)
+polygon = PackedVector2Array(1, 15, 26, 497, 373, 695, 473, 880, 589, 1005, 802, 1013, 793, 1130, 617, 1143, 435, 1363, 1, 1544, -179, 1585, -500, 1967, -523, 2329, -368, 2663, -89, 2898, 135, 2998, 250, 3121, 287, 3329, 414, 3358, 478, 3269, 850, 3257, 831, 3380, 687, 3442, 587, 3584, 724, 3732, 942, 3787, 1139, 3766, 1145, 3641, 1248, 3719, 1388, 3625, 1365, 3530, 1441, 3343, 1482, 3208, 1556, 3041, 1601, 2900, 1710, 2918, 1811, 2937, 1897, 2848, 1961, 2791, 2033, 2856, 2047, 3009, 2144, 3101, 2246, 3271, 2392, 3483, 2591, 3727, 2803, 3921, 2943, 3997, 3010, 4031, 2988, 4089, 2780, 4044, 2641, 4029, 2540, 4122, 2411, 4151, 2259, 4208, 2076, 4300, 2022, 4430, 1973, 4588, 2105, 4693, 2232, 4672, 2351, 4715, 2322, 4818, 2172, 4857, 2049, 4859, 1932, 4982, 1951, 5081, 1866, 5159, 1788, 5137, 1831, 5054, 1879, 4941, 1909, 4789, 1829, 4726, 1821, 4590, 1815, 4440, 1778, 4342, 1250, 4322, 741, 4187, -79, 3742, -520, 3298, -1021, 2523, -1466, 1824, -1451, 1463, -1468, 1214, -1023, 885, -861, 269, -538, -55, -238, -469, 346, -566, 698, -473, 1094, -299, 1500, -310, 1639, -182, 1982, 14, 2279, -53, 2382, 273, 2949, 100, 3732, 104, 4157, 245, 4726, 542, 5407, 573, 5835, 770, 6397, 573, 6646, 791, 6940, 864, 7019, 826, 7012, 892, 6884, 961, 6746, 958, 6582, 1033, 6454, 1140, 6407, 1237, 6134, 1253, 6046, 1269, 5955, 1419, 5961, 1517, 5854, 1611, 5751, 1542, 5635, 1407, 5509, 1388, 5324, 1388, 5104, 1360, 5041, 1250, 4828, 1134, 4630, 1046, 4364, 1074, 4219, 917, 4025, 754, 3654, 720, 3435, 754, 3202, 848, 3052, 983, 2835, 1059, 2609, 1055, 2443, 1049, 2236, 1084, 2142, 1313, 2044, 1448, 1809, 1357, 1577, 1247, 1313, 1215, 1219, 1081, 1200, 889, 1282, 811, 1373, 713, 1363, 550, 1294, 462, 1131, 443, 1059, 378, 1134, 208, 1165, 61, 924, -81, 688, -137, 343, -125)
 
-[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1693007430]
-y_sort_enabled = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=2106913177]
-position = Vector2(672, -30)
-shape = SubResource("RectangleShape2D_8jtpv")
-
-[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=852012319]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=732726090]
-y_sort_enabled = true
-position = Vector2(547.5, 954)
-shape = SubResource("RectangleShape2D_8jtpv")
-
-[node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=1634366928]
-position = Vector2(682, 954)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4" unique_id=1288853375]
-y_sort_enabled = true
-position = Vector2(627.5, -505)
-shape = SubResource("RectangleShape2D_6qxtd")
-
-[node name="StaticBody2D5" type="StaticBody2D" parent="." unique_id=1729743539]
-position = Vector2(3626, 3739)
-collision_layer = 3
-collision_mask = 0
-physics_material_override = SubResource("PhysicsMaterial_8jtpv")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D5" unique_id=1561371422]
-position = Vector2(156, 370)
-shape = SubResource("RectangleShape2D_6fp7e")
-
-[node name="StaticBody2D6" type="StaticBody2D" parent="." unique_id=1969403223]
-position = Vector2(6185, 1946)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D6" unique_id=1207705092]
-position = Vector2(25.583984, 12.499878)
-scale = Vector2(0.67, 0.67)
-skew = -0.33161256
-shape = SubResource("RectangleShape2D_ru012")
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=436440951]
+position = Vector2(4285, 4120)
+polygon = PackedVector2Array(13, 0, 115, 6, 187, -35, 211, -120, 239, -204, 298, -277, 370, -291, 455, -331, 577, -355, 726, -402, 804, -469, 911, -528, 1003, -547, 1151, -540, 1193, -620, 1280, -690, 1398, -675, 1489, -745, 1562, -831, 1551, -904, 1563, -1012, 1646, -1098, 1717, -1165, 1737, -1294, 1781, -1371, 1782, -1509, 1834, -1627, 1993, -1763, 2074, -1810, 2133, -1871, 2124, -1960, 2163, -2026, 2265, -2067, 2303, -2031, 2351, -1937, 2436, -1915, 2462, -1743, 2574, -1750, 2684, -1790, 2755, -1847, 2815, -1887, 2888, -1928, 2936, -1860, 2906, -1763, 2848, -1733, 2801, -1707, 2683, -1683, 2605, -1623, 2492, -1602, 2360, -1527, 2339, -1427, 2317, -1321, 2359, -1224, 2411, -1160, 2459, -1034, 2549, -971, 2621, -874, 2698, -775, 2728, -659, 2744, -515, 2834, -453, 2929, -408, 2952, -298, 2961, -192, 2970, -104, 3041, 14, 2982, 68, 2810, 62, 2758, 163, 2637, 156, 2634, -8, 2518, -37, 1950, -235, 1834, -173, 1275, -177, 1119, -106, 663, -115, 554, -31, 259, -18, 209, 40, 101, 45, 24, 72, -105, 77, -152, 13)
 
 [node name="SpawnPoint" type="Area2D" parent="." unique_id=1419581106]
 position = Vector2(362, 275)
