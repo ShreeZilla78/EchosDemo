@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+signal died
+
 @export var SPEED: float = 400.0
 @export var MAX_HEALTH: int = 30
 const SORT_FEET_OFFSET: float = 21.5
@@ -187,6 +189,8 @@ func go_to_position(pos: Vector2 = Vector2.ZERO):
 	global_position = pos
 		
 func die():
+	died.emit()
+	
 	go_to_position(MainMaps.last_checkpoint)
 	health = MAX_HEALTH
 	health_bar.update_health_bar(health, MAX_HEALTH)

@@ -287,6 +287,9 @@ animations = [{
 "speed": 12.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_kqc48"]
+radius = 30.0
+
 [sub_resource type="Gradient" id="Gradient_fbtei"]
 offsets = PackedFloat32Array(0.10843374, 0.40361446, 0.9879518)
 colors = PackedColorArray(1, 1, 1, 1, 0.46575344, 0.46575344, 0.46575344, 1, 0, 0, 0, 1)
@@ -310,6 +313,12 @@ scale = Vector2(2.5, 2.5)
 sprite_frames = SubResource("SpriteFrames_tliiy")
 animation = &"attack_voidBurst"
 frame = 16
+
+[node name="Attack_Area" type="Area2D" parent="." unique_id=430081035]
+scale = Vector2(40, 40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Attack_Area" unique_id=360800445]
+shape = SubResource("CircleShape2D_kqc48")
 
 [node name="Healthbar" parent="." unique_id=680834237 instance=ExtResource("3_kqc48")]
 position = Vector2(-76.00001, -236.00002)

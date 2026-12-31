@@ -12,6 +12,7 @@ enum SolState {
 
 enum BossAttack {
 	VOID_BURST,
+	PECK,
 }
 
 const MAX_HEALTH: int = 100
@@ -28,7 +29,7 @@ const VOID_BURST_ANIM: StringName = &"attack_voidBurst"
 
 @export_group("Attack Pattern")
 ## The Boss runs these attacks in the order, then starts over.
-@export var attack_pattern: Array[BossAttack] = [BossAttack.VOID_BURST]
+@export var attack_pattern: Array[BossAttack] = [BossAttack.VOID_BURST, BossAttack.PECK, BossAttack.VOID_BURST, BossAttack.VOID_BURST, BossAttack.PECK]
 ## Sol rests a random time between these two values after each attack.
 @export var rest_time_min: float = 0.8
 @export var rest_time_max: float = 3.8
@@ -36,7 +37,7 @@ const VOID_BURST_ANIM: StringName = &"attack_voidBurst"
 ## This just preloads the void burst scene so it can be instantiated when needed.
 ## it just makes it so that everything is already ready and can be spawned immediately when needed.
 @export_group("Void Burst")
-@export var void_burst_scene: PackedScene = preload("res://Scenes/void_burst.tscn")
+const VOID_BURST_SCENE: PackedScene = preload("res://Scenes/void_burst.tscn")
 ## The shockwave spawns when this frame of the void burst animation ends.
 ## It can't be the animation's last frame, because the next frame triggers the spawn.
 @export var void_burst_frame: int = 18
@@ -54,7 +55,7 @@ var pattern_index: int = 0
 @onready var health_bar: Node2D = $Healthbar
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 ## Optional: add an Area2D named "Attack" to the scene so Sol can hit the player.
-@onready var attack_area: Area2D = get_node_or_null("Attack")
+@onready var attack_area: Area2D = $Attack_Area
 
 var fallen_timer: Timer
 var attack_timer: Timer
@@ -79,10 +80,7 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if current_state == SolState.ATTACK and can_attack:
-		_attack()
 	_update_facing()
-
 
 #-----------------------------------------------
 # Combat
@@ -106,7 +104,30 @@ func _attack() -> void:
 func start_fight(target: Node2D) -> void:
 	fight_target = target
 	pattern_index = 0
+	if target.has_signal("died") and not target.is_connected("died", end_fight):
+		target.connect("died", end_fight)
 	_schedule_next_attack()
+
+func end_fight() -> void:
+	if current_state == SolState.DEAD:
+		return
+	fight_target = null
+	player = null
+	current_state = SolState.IDLE
+
+	# Cancel anything still waiting to happen
+	pattern_timer.stop()
+	fallen_timer.stop()
+	attack_timer.stop()
+	can_attack = true
+	# Also stops a void burst that's partway through its animation
+	_play("idle")
+
+	# Reset Sol for the next attempt
+	pattern_index = 0
+	hits_taken = 0
+	health = MAX_HEALTH
+	health_bar.update_health_bar(health, MAX_HEALTH)
 
 ## Schedules the next attack to occur after a random rest period so that the boss isn't 
 ## repatitively predictable.
@@ -125,12 +146,15 @@ func _start_next_attack() -> void:
 	match next:
 		BossAttack.VOID_BURST:
 			_void_burst()
+		BossAttack.PECK:
+			_peck()
 
 
 func _void_burst() -> void:
 	if animated_sprite_2d.sprite_frames.has_animation(VOID_BURST_ANIM):
 		# The ring spawns when void_burst_frame ends (see the frame_changed callback).
 		animated_sprite_2d.play(VOID_BURST_ANIM)
+		print("burst fired")
 	else:
 		push_warning("Sol Helios has no '%s' animation, so the shockwave fires right away." % VOID_BURST_ANIM)
 		_spawn_void_burst()
@@ -138,13 +162,21 @@ func _void_burst() -> void:
 
 
 func _spawn_void_burst() -> void:
-	var burst := void_burst_scene.instantiate() as VoidBurst
+	var burst := VOID_BURST_SCENE.instantiate() as VoidBurst
 	burst.target = fight_target
 	# Add it to the level, not to Sol, so it lives on its own.
 	get_parent().add_child(burst)
 	# Centre the ring on Sol's feet (his hitbox) so it travels along the ground.
 	burst.global_position = $hitbox.global_position
 
+func _peck() -> void:
+	var strike := PeckStrike.new()
+	strike.target = fight_target
+	# Add it to the level, like the void burst
+	get_parent().add_child(strike)
+	# Raise or lower this -40 until it starts at Sol's head
+	strike.global_position = global_position + Vector2(0, -40)
+	_schedule_next_attack()
 
 ## attacker_position is kept so the player's attack code can call this like any other enemy.
 func take_damage(damage: int, _attacker_position: Vector2) -> void:
@@ -239,8 +271,12 @@ func _check_overlaps() -> Node2D:
 #-----------------------------------------------
 
 func _on_attack_body_entered(body: Node2D) -> void:
-	if _is_player(body):
-		_update_state()
+	if not _is_player(body):
+		return
+	_update_state()
+	if fight_target == null and current_state != SolState.DEAD:
+		print("fight started")
+		start_fight(body)
 
 
 func _on_attack_body_exited(body: Node2D) -> void:

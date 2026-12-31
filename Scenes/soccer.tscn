@@ -1,13 +1,13 @@
 [gd_scene format=4 uid="uid://dmsg3euh5w2gd"]
 
-[ext_resource type="Texture2D" uid="uid://cbwbaclup81y7" path="res://Assets/Map/Path Webtyler.png" id="1_y2i4j"]
+[ext_resource type="Texture2D" uid="uid://cbwbaclup81y7" path="res://Assets/Map/png Files/Path Webtyler.png" id="1_y2i4j"]
 [ext_resource type="Shader" uid="uid://cxbbkf8rqjigy" path="res://Shaders/Overlay.gdshader" id="2_6qxtd"]
 [ext_resource type="Texture2D" uid="uid://bcvr8eu3gos66" path="res://Assets/Pixel Crawler - Free Pack/Environment/Props/Static/Trees/Model_02/Size_03.png" id="2_ccr1i"]
 [ext_resource type="Texture2D" uid="uid://cdp4xgw0jouv4" path="res://Assets/Pixel Crawler - Free Pack/Environment/Tilesets/Wall_Tiles.png" id="2_kmtla"]
 [ext_resource type="PackedScene" uid="uid://dce87ynis0iu0" path="res://Scenes/player.tscn" id="2_ujywx"]
 [ext_resource type="Texture2D" uid="uid://cod52ogo5xqlh" path="res://Shaders/GrassTexture2.png" id="3_8jtpv"]
 [ext_resource type="PackedScene" uid="uid://dufr0wpe0pwxg" path="res://Scenes/Termite.tscn" id="3_kmtla"]
-[ext_resource type="Texture2D" uid="uid://tk1ihyvu6okt" path="res://Assets/Map/TilemapDemo.png" id="4_6fp7e"]
+[ext_resource type="Texture2D" uid="uid://tk1ihyvu6okt" path="res://Assets/Map/png Files/TilemapDemo.png" id="4_6fp7e"]
 [ext_resource type="Texture2D" uid="uid://bd004tssj3l46" path="res://Assets/Pixel Crawler - Free Pack/Environment/Props/Static/Shadows.png" id="6_8jtpv"]
 [ext_resource type="Script" uid="uid://cwoqeg1jwbiqr" path="res://Scripts/Game/spawn_point.gd" id="10_6fp7e"]
 [ext_resource type="PackedScene" uid="uid://s8yj68oq0vde" path="res://Scenes/sol_helios.tscn" id="10_ru012"]
@@ -311,6 +311,16 @@ position = Vector2(319, 182.5)
 [node name="Sol Helios" parent="." unique_id=1954388289 instance=ExtResource("10_ru012")]
 visible = false
 position = Vector2(3957, 988)
+attack_damage = null
+attack_cooldown = null
+player_knockback = null
+hits_per_stagger = null
+fallen_duration = null
+attack_pattern = null
+rest_time_min = null
+rest_time_max = null
+void_burst_scene = null
+void_burst_frame = null
 
 [node name="Exit" type="Area2D" parent="." unique_id=80871674]
 visible = false

@@ -34,6 +34,7 @@ func _ready() -> void:
 	arrows.draw.connect(_draw_arrows)
 	add_child(arrows)
 
+	player.set("dash_unlocked", true)
 	_set_step(Step.MOVE)
 
 func _process(delta: float) -> void:
@@ -64,8 +65,6 @@ func _process(delta: float) -> void:
 			else:
 				boss.show()
 				boss_fight.roar(boss.global_position)
-				if boss is Sol:
-					(boss as Sol).start_fight(player)
 				
 				_set_step(Step.DONE)
 
