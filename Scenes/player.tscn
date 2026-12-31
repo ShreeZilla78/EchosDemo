@@ -246,14 +246,13 @@ fill_to = Vector2(0.5, 1)
 [node name="Player" type="CharacterBody2D" unique_id=663727685]
 slide_on_ceiling = false
 script = ExtResource("1_4flbx")
+DASH_COOLDOWN = 0.5
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1597091494]
 position = Vector2(2.187505, -19.53125)
 scale = Vector2(2.4701087, 2.3730474)
 sprite_frames = SubResource("SpriteFrames_fd4e3")
 animation = &"Attack-Right"
-frame = 3
-frame_progress = 1.0
 
 [node name="HealthBox" type="CollisionShape2D" parent="." unique_id=288271390]
 position = Vector2(0, -21.5)

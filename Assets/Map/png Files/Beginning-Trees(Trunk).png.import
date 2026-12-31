@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cbwbaclup81y7"
-path="res://.godot/imported/Path Webtyler.png-1162377f1becc49a752cfd6c44b083d0.ctex"
+uid="uid://du0geyl1dtuaq"
+path="res://.godot/imported/Beginning-Trees(Trunk).png-e5631d7690c36d3d223d86792328d764.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Map/Path Webtyler.png"
-dest_files=["res://.godot/imported/Path Webtyler.png-1162377f1becc49a752cfd6c44b083d0.ctex"]
+source_file="res://Assets/Map/png Files/Beginning-Trees(Trunk).png"
+dest_files=["res://.godot/imported/Beginning-Trees(Trunk).png-e5631d7690c36d3d223d86792328d764.ctex"]
 
 [params]
 

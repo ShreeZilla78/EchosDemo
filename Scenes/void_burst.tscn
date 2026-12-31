@@ -1,6 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://57mqbdkrc724"]
 
-[ext_resource type="Script" path="res://Scripts/Enemies/void_burst.gd" id="1_void"]
+[ext_resource type="Script" uid="uid://ctecawq4kj6vb" path="res://Scripts/Enemies/void_burst.gd" id="1_void"]
 
-[node name="VoidBurst" type="Node2D"]
+[node name="VoidBurst" type="Node2D" unique_id=1383810253]
 script = ExtResource("1_void")
+color = Color(0.92894185, 0.9266529, 0.91739786, 1)

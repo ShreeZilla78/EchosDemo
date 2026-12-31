@@ -15,6 +15,8 @@ enum BossAttack {
 }
 
 const MAX_HEALTH: int = 100
+## Must match the animation's name in the AnimatedSprite2D's SpriteFrames.
+const VOID_BURST_ANIM: StringName = &"attack_voidBurst"
 
 @export var attack_damage: int = 10
 @export var attack_cooldown: float = 1.5
@@ -35,8 +37,9 @@ const MAX_HEALTH: int = 100
 ## it just makes it so that everything is already ready and can be spawned immediately when needed.
 @export_group("Void Burst")
 @export var void_burst_scene: PackedScene = preload("res://Scenes/void_burst.tscn")
-## Frame of the "void_burst" animation that releases the shockwave,
-@export var void_burst_frame: int = 14
+## The shockwave spawns when this frame of the void burst animation ends.
+## It can't be the animation's last frame, because the next frame triggers the spawn.
+@export var void_burst_frame: int = 18
 
 var health: int = MAX_HEALTH
 var current_state: SolState = SolState.IDLE
@@ -63,7 +66,7 @@ func _ready() -> void:
 	attack_timer = _make_timer(_on_attack_timer_timeout)
 	pattern_timer = _make_timer(_on_pattern_timer_timeout)
 
-	animated_sprite_2d.frame_changed.connect(_on_animated_sprite_2d_frame_changed)
+	# frame_changed is already connected in sol_helios.tscn.
 	animated_sprite_2d.animation_finished.connect(_on_animated_sprite_2d_animation_finished)
 
 	if attack_area:
@@ -125,11 +128,11 @@ func _start_next_attack() -> void:
 
 
 func _void_burst() -> void:
-	if animated_sprite_2d.sprite_frames.has_animation("void_burst"):
-		# The ring spawns when the animation reaches void_burst_frame.
-		animated_sprite_2d.play("void_burst")
+	if animated_sprite_2d.sprite_frames.has_animation(VOID_BURST_ANIM):
+		# The ring spawns when void_burst_frame ends (see the frame_changed callback).
+		animated_sprite_2d.play(VOID_BURST_ANIM)
 	else:
-		push_warning("Sol Helios has no 'void_burst' animation, so the shockwave fires right away.")
+		push_warning("Sol Helios has no '%s' animation, so the shockwave fires right away." % VOID_BURST_ANIM)
 		_spawn_void_burst()
 		_schedule_next_attack()
 
@@ -265,11 +268,14 @@ func _on_pattern_timer_timeout() -> void:
 
 
 func _on_animated_sprite_2d_frame_changed() -> void:
-	if animated_sprite_2d.animation == &"void_burst" and animated_sprite_2d.frame == void_burst_frame:
+	if current_state == SolState.DEAD:
+		return
+	# frame_changed fires when a frame starts, so void_burst_frame ends when the next one starts.
+	if animated_sprite_2d.animation == VOID_BURST_ANIM and animated_sprite_2d.frame == void_burst_frame + 1:
 		_spawn_void_burst()
 
 
 func _on_animated_sprite_2d_animation_finished() -> void:
-	if animated_sprite_2d.animation == &"void_burst":
+	if animated_sprite_2d.animation == VOID_BURST_ANIM:
 		_play("idle")
 		_schedule_next_attack()

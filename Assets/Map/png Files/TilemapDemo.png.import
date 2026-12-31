@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://du0geyl1dtuaq"
-path="res://.godot/imported/Beginning-Trees(Trunk).png-d498dcdac66ccd989c57f3623172e032.ctex"
+uid="uid://tk1ihyvu6okt"
+path="res://.godot/imported/TilemapDemo.png-7211dcb0a681e826839f0015b8f36a25.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Map/Beginning-Trees(Trunk).png"
-dest_files=["res://.godot/imported/Beginning-Trees(Trunk).png-d498dcdac66ccd989c57f3623172e032.ctex"]
+source_file="res://Assets/Map/png Files/TilemapDemo.png"
+dest_files=["res://.godot/imported/TilemapDemo.png-7211dcb0a681e826839f0015b8f36a25.ctex"]
 
 [params]
 

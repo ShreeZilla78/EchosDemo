@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://tk1ihyvu6okt"
-path="res://.godot/imported/TilemapDemo.png-83b33f6ee176b34b333a04ae8b446e24.ctex"
+uid="uid://caeycqcmtlltq"
+path="res://.godot/imported/Ruins(Walls).png-eced6f487557b0f6c54fbb71bb867246.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Map/TilemapDemo.png"
-dest_files=["res://.godot/imported/TilemapDemo.png-83b33f6ee176b34b333a04ae8b446e24.ctex"]
+source_file="res://Assets/Map/png Files/Ruins(Walls).png"
+dest_files=["res://.godot/imported/Ruins(Walls).png-eced6f487557b0f6c54fbb71bb867246.ctex"]
 
 [params]
 
