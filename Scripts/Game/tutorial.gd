@@ -64,6 +64,8 @@ func _process(delta: float) -> void:
 			else:
 				boss.show()
 				boss_fight.roar(boss.global_position)
+				if boss is Sol:
+					(boss as Sol).start_fight(player)
 				
 				_set_step(Step.DONE)
 

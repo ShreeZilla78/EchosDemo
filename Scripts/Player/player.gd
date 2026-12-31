@@ -179,6 +179,10 @@ func take_damage(damage: int, attacker_position: Vector2, applied_knockback: flo
 		is_knocked_back = true
 		update_hitbox_offset()
 
+## Attacks like Sol's Void Burst ask this so a dash can pass through them.
+func is_dashing() -> bool:
+	return dash_time_left > 0.0
+
 func go_to_position(pos: Vector2 = Vector2.ZERO):
 	global_position = pos
 		

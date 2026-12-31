@@ -10,6 +10,10 @@ enum SolState {
 	DEAD,
 }
 
+enum BossAttack {
+	VOID_BURST,
+}
+
 const MAX_HEALTH: int = 100
 
 @export var attack_damage: int = 10
@@ -20,11 +24,29 @@ const MAX_HEALTH: int = 100
 @export var hits_per_stagger: int = 3
 @export var fallen_duration: float = 1.5
 
+@export_group("Attack Pattern")
+## The Boss runs these attacks in the order, then starts over.
+@export var attack_pattern: Array[BossAttack] = [BossAttack.VOID_BURST]
+## Sol rests a random time between these two values after each attack.
+@export var rest_time_min: float = 0.8
+@export var rest_time_max: float = 3.8
+
+## This just preloads the void burst scene so it can be instantiated when needed.
+## it just makes it so that everything is already ready and can be spawned immediately when needed.
+@export_group("Void Burst")
+@export var void_burst_scene: PackedScene = preload("res://Scenes/void_burst.tscn")
+## Frame of the "void_burst" animation that releases the shockwave,
+@export var void_burst_frame: int = 14
+
 var health: int = MAX_HEALTH
 var current_state: SolState = SolState.IDLE
 var player: Node2D = null
 var can_attack: bool = true
 var hits_taken: int = 0
+
+## Just sets the entity that Sol will target during the fight. This is usually the player, but can be any Node2D that Sol should focus on.
+var fight_target: Node2D = null
+var pattern_index: int = 0
 
 @onready var health_bar: Node2D = $Healthbar
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
@@ -33,11 +55,16 @@ var hits_taken: int = 0
 
 var fallen_timer: Timer
 var attack_timer: Timer
+var pattern_timer: Timer
 
 
 func _ready() -> void:
 	fallen_timer = _make_timer(_on_fallen_timeout)
 	attack_timer = _make_timer(_on_attack_timer_timeout)
+	pattern_timer = _make_timer(_on_pattern_timer_timeout)
+
+	animated_sprite_2d.frame_changed.connect(_on_animated_sprite_2d_frame_changed)
+	animated_sprite_2d.animation_finished.connect(_on_animated_sprite_2d_animation_finished)
 
 	if attack_area:
 		attack_area.body_entered.connect(_on_attack_body_entered)
@@ -66,6 +93,56 @@ func _attack() -> void:
 	attack_timer.start(attack_cooldown)
 
 
+#-----------------------------------------------
+# Attack Pattern
+#-----------------------------------------------
+
+## Call this when the boss fight begins (the tutorial does it after the roar).
+
+## Starts the fight and sets the target to the player.
+func start_fight(target: Node2D) -> void:
+	fight_target = target
+	pattern_index = 0
+	_schedule_next_attack()
+
+## Schedules the next attack to occur after a random rest period so that the boss isn't 
+## repatitively predictable.
+func _schedule_next_attack() -> void:
+	if fight_target == null or current_state == SolState.DEAD:
+		return
+	pattern_timer.start(randf_range(rest_time_min, rest_time_max))
+
+
+func _start_next_attack() -> void:
+	if attack_pattern.is_empty():
+		return
+	var next: BossAttack = attack_pattern[pattern_index]
+	pattern_index = (pattern_index + 1) % attack_pattern.size()
+
+	match next:
+		BossAttack.VOID_BURST:
+			_void_burst()
+
+
+func _void_burst() -> void:
+	if animated_sprite_2d.sprite_frames.has_animation("void_burst"):
+		# The ring spawns when the animation reaches void_burst_frame.
+		animated_sprite_2d.play("void_burst")
+	else:
+		push_warning("Sol Helios has no 'void_burst' animation, so the shockwave fires right away.")
+		_spawn_void_burst()
+		_schedule_next_attack()
+
+
+func _spawn_void_burst() -> void:
+	var burst := void_burst_scene.instantiate() as VoidBurst
+	burst.target = fight_target
+	# Add it to the level, not to Sol, so it lives on its own.
+	get_parent().add_child(burst)
+	# Centre the ring on Sol's feet (his hitbox) so it travels along the ground.
+	burst.global_position = $hitbox.global_position
+
+
 ## attacker_position is kept so the player's attack code can call this like any other enemy.
 func take_damage(damage: int, _attacker_position: Vector2) -> void:
 	if current_state == SolState.DEAD:
@@ -85,6 +162,11 @@ func take_damage(damage: int, _attacker_position: Vector2) -> void:
 
 func fallen() -> void:
 	current_state = SolState.FALLEN
+	# A stagger interrupts whatever attack Sol was doing.
+	pattern_timer.stop()
+	## Amazing new feature that I discoved is that you can tell it to play a an animation 
+	## only if it exists in the sprite frames, otherwise it falls back to "idle".
+	_play("fallen" if animated_sprite_2d.sprite_frames.has_animation("fallen") else "idle")
 	fallen_timer.start(fallen_duration)
 
 
@@ -92,6 +174,7 @@ func die() -> void:
 	current_state = SolState.DEAD
 	fallen_timer.stop()
 	attack_timer.stop()
+	pattern_timer.stop()
 	$hitbox.set_deferred("disabled", true)
 	if attack_area:
 		attack_area.set_deferred("monitoring", false)
@@ -167,11 +250,26 @@ func _on_fallen_timeout() -> void:
 		return
 	current_state = SolState.IDLE
 	_update_state()
+	_play("idle")
+	_schedule_next_attack()
 
 
 func _on_attack_timer_timeout() -> void:
 	can_attack = true
 
 
+func _on_pattern_timer_timeout() -> void:
+	if current_state == SolState.FALLEN or current_state == SolState.DEAD:
+		return
+	_start_next_attack()
+
+
 func _on_animated_sprite_2d_frame_changed() -> void:
-	pass # Replace with function body.
+	if animated_sprite_2d.animation == &"void_burst" and animated_sprite_2d.frame == void_burst_frame:
+		_spawn_void_burst()
+
+
+func _on_animated_sprite_2d_animation_finished() -> void:
+	if animated_sprite_2d.animation == &"void_burst":
+		_play("idle")
+		_schedule_next_attack()
