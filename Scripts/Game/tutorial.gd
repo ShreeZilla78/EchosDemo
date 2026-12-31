@@ -2,17 +2,20 @@ extends Node
 
 @export var player: Node2D
 @export var boss: Node2D
-@export var move_goal := 1.0               # seconds of walking before step 1 is done
+@export var light: DirectionalLight2D
+
+@export var move_goal := 1.0               # seconds of walking before step 1 is ROAR
 @export var boss_reached_distance := 250.0
 
-enum Step { MOVE, ATTACK, CLEAR, DASH, DONE }
+@onready var boss_fight: Node = $"Boss Fight"
+@onready var roar_timer: Timer = $Timer
+
+enum Step { MOVE, ATTACK, CLEAR, DASH, ROAR, DONE }
 
 var step := Step.MOVE
 var moved := 0.0
 var label := Label.new()
 var arrows := Node2D.new()
-
-var label_onscreen_time = 10.0		# label is on screen for 5 seconds
 
 func _ready() -> void:
 	# On-screen instruction text
@@ -36,7 +39,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not is_instance_valid(player):
 		return
-
+		
 	match step:
 		Step.MOVE:
 			if Input.get_vector("left", "right", "up", "down") != Vector2.ZERO:
@@ -47,29 +50,25 @@ func _process(delta: float) -> void:
 			if _enemies().is_empty() or _any_enemy_hurt():
 				_set_step(Step.CLEAR)
 		Step.CLEAR:
+			arrows.queue_redraw()
+			
 			if _enemies().is_empty():
 				player.set("dash_unlocked", true)
 				_set_step(Step.DASH)
-			else:
-				hide_label(delta)
 		Step.DASH:
 			if Input.is_action_just_pressed("dash"):
-				_set_step(Step.DONE)
+				_set_step(Step.ROAR)
+		Step.ROAR:
+			if light.energy > -0.2:
+				light.energy -= 0.6 * delta
 			else:
-				hide_label(delta)
-
-	arrows.queue_redraw()
-
-func hide_label(delta: float):
-	label_onscreen_time -= delta
-	
-	if label_onscreen_time <= 0:
-		label.hide()
-		label_onscreen_time = 10.0
+				boss.show()
+				boss_fight.roar(boss.global_position)
+				
+				_set_step(Step.DONE)
 
 func _set_step(new_step: Step) -> void:
 	step = new_step
-	label.show()
 	
 	match step:
 		Step.MOVE:
@@ -80,10 +79,11 @@ func _set_step(new_step: Step) -> void:
 			label.text = "Follow the arrows and defeat all the enemies!"
 		Step.DASH:
 			label.text = "Dash unlocked! Press X to dash."
-		Step.DONE:
+		Step.ROAR:
 			label.queue_free()
-
-
+		Step.DONE:
+			pass
+		
 func _enemies() -> Array:
 	return get_tree().get_nodes_in_group("basic_enemies").filter(
 		func(e): return not e.is_queued_for_deletion())
@@ -95,8 +95,6 @@ func _draw_arrows() -> void:
 	if step == Step.CLEAR:
 		for enemy in _enemies():
 			_draw_arrow(enemy.global_position, Color.YELLOW)
-	elif step == Step.DASH and is_instance_valid(boss):
-		_draw_arrow(boss.global_position, Color.RED)
 
 func _draw_arrow(target: Vector2, color: Color) -> void:
 	var center := player.global_position + Vector2(0.0, -21.5)  # your player's origin is at its feet

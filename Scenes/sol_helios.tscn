@@ -100,6 +100,16 @@ animations = [{
 "speed": 12.0
 }]
 
+[sub_resource type="Gradient" id="Gradient_e6e7t"]
+offsets = PackedFloat32Array(0.10843374, 0.40361446, 0.9879518)
+colors = PackedColorArray(1, 1, 1, 1, 0.46575344, 0.46575344, 0.46575344, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kqc48"]
+gradient = SubResource("Gradient_e6e7t")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 1)
+
 [node name="Sol Helios" type="CharacterBody2D" unique_id=626412049]
 script = ExtResource("1_tpj7n")
 
@@ -117,3 +127,11 @@ frame_progress = 0.46028295
 [node name="Healthbar" parent="." unique_id=680834237 instance=ExtResource("3_kqc48")]
 position = Vector2(-76.00001, -236.00002)
 scale = Vector2(6.5, 6.5)
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1374397945]
+y_sort_enabled = true
+scale = Vector2(40, 40)
+color = Color(1, 1, 0.78431374, 1)
+energy = 1.4
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_kqc48")

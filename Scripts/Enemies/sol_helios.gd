@@ -136,10 +136,8 @@ func _make_timer(callback: Callable) -> Timer:
 	add_child(timer)
 	return timer
 
-
 func _is_player(body: Node2D) -> bool:
 	return body.name == "player"
-
 
 ## Returns the player if they're inside the Attack area, otherwise null.
 func _check_overlaps() -> Node2D:
@@ -149,7 +147,6 @@ func _check_overlaps() -> Node2D:
 		if _is_player(node):
 			return node
 	return null
-
 
 #-----------------------------------------------
 # Signal Callbacks

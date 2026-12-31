@@ -12,26 +12,7 @@
 [ext_resource type="Script" uid="uid://cwoqeg1jwbiqr" path="res://Scripts/Game/spawn_point.gd" id="10_6fp7e"]
 [ext_resource type="PackedScene" uid="uid://s8yj68oq0vde" path="res://Scenes/sol_helios.tscn" id="10_ru012"]
 [ext_resource type="Script" uid="uid://bjs43o31man1y" path="res://Scripts/Game/tutorial.gd" id="12_e6e7t"]
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_8jtpv"]
-metadata/_preview_in_3d_space_ = true
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_6fp7e"]
-noise = SubResource("FastNoiseLite_8jtpv")
-seamless = true
-seamless_blend_skirt = 0.169
-
-[sub_resource type="Gradient" id="Gradient_8jtpv"]
-offsets = PackedFloat32Array(0, 0.6455399, 1)
-colors = PackedColorArray(0, 0, 0, 1, 0.28873238, 0.28873238, 0.28873238, 1, 1, 1, 1, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_6fp7e"]
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ru012"]
-noise = SubResource("FastNoiseLite_6fp7e")
-color_ramp = SubResource("Gradient_8jtpv")
-seamless = true
-seamless_blend_skirt = 0.325
+[ext_resource type="Script" uid="uid://k2hw3x7d35gd" path="res://Scripts/Game/boss_fight.gd" id="13_cvipr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kq00e"]
 texture = ExtResource("1_y2i4j")
@@ -252,39 +233,20 @@ size = Vector2(29.5, 234)
 y_sort_enabled = true
 
 [node name="Lights" type="Node2D" parent="." unique_id=1400898309]
-visible = false
 
-[node name="CanvasModulate" type="CanvasModulate" parent="Lights" unique_id=1324208938]
-color = Color(0.39607844, 0.41960785, 0.5137255, 1)
-
-[node name="DirectionalLight2D" type="DirectionalLight2D" parent="Lights/CanvasModulate" unique_id=1803805844]
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="Lights" unique_id=1803805844]
 y_sort_enabled = true
 texture_filter = 1
-position = Vector2(1818, 1323)
-color = Color(1, 1, 0.7411765, 1)
-blend_mode = 1
+position = Vector2(3845, 2472)
+color = Color(1, 1, 0.78431374, 1)
+energy = 1.4
+blend_mode = 2
 shadow_enabled = true
 shadow_color = Color(0.07058824, 0.07058824, 0.07058824, 1)
 shadow_filter_smooth = 32.5
 
-[node name="PointLight2D" type="PointLight2D" parent="Lights/CanvasModulate" unique_id=1843126875]
-y_sort_enabled = true
-position = Vector2(1423.9999, 409.00003)
-scale = Vector2(16.66358, 1251.5)
-skew = -0.715585
-color = Color(1, 1, 0.6431373, 1)
-energy = 1.36
-blend_mode = 2
-shadow_enabled = true
-texture = SubResource("NoiseTexture2D_6fp7e")
-
-[node name="PointLight2D2" type="PointLight2D" parent="Lights/CanvasModulate" unique_id=955895084]
-position = Vector2(3151.9998, 1973.0001)
-scale = Vector2(5.5975466, 5.677476)
-color = Color(1, 1, 0.7411765, 1)
-shadow_enabled = true
-texture = SubResource("NoiseTexture2D_ru012")
-texture_scale = 3.02
+[node name="CanvasModulate" type="CanvasModulate" parent="Lights" unique_id=1324208938]
+color = Color(0.39607844, 0.41960785, 0.5137255, 1)
 
 [node name="Environment" type="Node2D" parent="." unique_id=1266772513]
 z_index = -1
@@ -323,10 +285,8 @@ y_sort_origin = 8
 scale = Vector2(1.495, 1.495)
 tile_set = SubResource("TileSet_3hoaa")
 
-[node name="player" parent="Environment" unique_id=440439963 instance=ExtResource("2_ujywx")]
-position = Vector2(319, 182.5)
-
 [node name="Enemies" type="Node2D" parent="." unique_id=1422358562]
+z_index = -1
 
 [node name="Termite" parent="Enemies" unique_id=1040112045 instance=ExtResource("3_kmtla")]
 y_sort_enabled = true
@@ -339,12 +299,17 @@ position = Vector2(1152, 3593)
 position = Vector2(704, 2228)
 
 [node name="Termite4" parent="Enemies" unique_id=1415103793 instance=ExtResource("3_kmtla")]
-position = Vector2(2588, 1771)
+position = Vector2(2979, 3426)
 
 [node name="Termite5" parent="Enemies" unique_id=1679278119 instance=ExtResource("3_kmtla")]
-position = Vector2(3360, 3196)
+position = Vector2(5124, 3208)
+
+[node name="player" parent="." unique_id=440439963 instance=ExtResource("2_ujywx")]
+z_index = -1
+position = Vector2(319, 182.5)
 
 [node name="Sol Helios" parent="." unique_id=1954388289 instance=ExtResource("10_ru012")]
+visible = false
 position = Vector2(3957, 988)
 
 [node name="Exit" type="Area2D" parent="." unique_id=80871674]
@@ -375,9 +340,17 @@ script = ExtResource("10_6fp7e")
 scale = Vector2(2.5, 2.5)
 shape = SubResource("CircleShape2D_e6e7t")
 
-[node name="Tutorial" type="Node" parent="." unique_id=601351031 node_paths=PackedStringArray("player", "boss")]
+[node name="Tutorial" type="Node" parent="." unique_id=601351031 node_paths=PackedStringArray("player", "boss", "light")]
 script = ExtResource("12_e6e7t")
-player = NodePath("../Environment/player")
+player = NodePath("../player")
 boss = NodePath("../Sol Helios")
+light = NodePath("../Lights/DirectionalLight2D")
+
+[node name="Boss Fight" type="Node" parent="Tutorial" unique_id=783726461]
+script = ExtResource("13_cvipr")
+
+[node name="Timer" type="Timer" parent="Tutorial" unique_id=1035805639]
+wait_time = 0.65
 
 [connection signal="body_entered" from="SpawnPoint" to="SpawnPoint" method="_on_body_entered"]
+[connection signal="timeout" from="Tutorial/Timer" to="Tutorial" method="_on_timer_timeout"]
