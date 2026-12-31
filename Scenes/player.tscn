@@ -233,6 +233,16 @@ size = Vector2(12, 43)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
 size = Vector2(21.538849, 35.062656)
 
+[sub_resource type="Gradient" id="Gradient_e6e7t"]
+offsets = PackedFloat32Array(0.10843374, 0.40361446, 0.9879518)
+colors = PackedColorArray(1, 1, 1, 1, 0.46575344, 0.46575344, 0.46575344, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6t5aa"]
+gradient = SubResource("Gradient_e6e7t")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 1)
+
 [node name="Player" type="CharacterBody2D" unique_id=663727685]
 slide_on_ceiling = false
 script = ExtResource("1_4flbx")
@@ -268,6 +278,13 @@ scale = Vector2(2.25, 2.25)
 
 [node name="Timer" type="Timer" parent="." unique_id=2004451474]
 wait_time = 0.15
+
+[node name="PointLight2D2" type="PointLight2D" parent="." unique_id=1586088863]
+y_sort_enabled = true
+scale = Vector2(40, 40)
+energy = 0.0
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_6t5aa")
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

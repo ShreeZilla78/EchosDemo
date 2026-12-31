@@ -171,3 +171,7 @@ func _on_fallen_timeout() -> void:
 
 func _on_attack_timer_timeout() -> void:
 	can_attack = true
+
+
+func _on_animated_sprite_2d_frame_changed() -> void:
+	pass # Replace with function body.
