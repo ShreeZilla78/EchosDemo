@@ -34,7 +34,7 @@ func _ready() -> void:
 	arrows.draw.connect(_draw_arrows)
 	add_child(arrows)
 
-	player.set("dash_unlocked", true)
+	#player.set("dash_unlocked", true)
 	_set_step(Step.MOVE)
 
 func _process(delta: float) -> void:
