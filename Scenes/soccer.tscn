@@ -9,10 +9,11 @@
 [ext_resource type="PackedScene" uid="uid://dufr0wpe0pwxg" path="res://Scenes/Termite.tscn" id="3_kmtla"]
 [ext_resource type="Texture2D" uid="uid://tk1ihyvu6okt" path="res://Assets/Map/png Files/TilemapDemo.png" id="4_6fp7e"]
 [ext_resource type="Texture2D" uid="uid://bd004tssj3l46" path="res://Assets/Pixel Crawler - Free Pack/Environment/Props/Static/Shadows.png" id="6_8jtpv"]
+[ext_resource type="Texture2D" uid="uid://caeycqcmtlltq" path="res://Assets/Map/png Files/Ruins(Walls).png" id="8_vjgon"]
 [ext_resource type="Script" uid="uid://cwoqeg1jwbiqr" path="res://Scripts/Game/spawn_point.gd" id="10_6fp7e"]
 [ext_resource type="PackedScene" uid="uid://s8yj68oq0vde" path="res://Scenes/sol_helios.tscn" id="10_ru012"]
 [ext_resource type="Script" uid="uid://bjs43o31man1y" path="res://Scripts/Game/tutorial.gd" id="12_e6e7t"]
-[ext_resource type="Script" uid="uid://k2hw3x7d35gd" path="res://Scripts/Game/boss_fight.gd" id="13_cvipr"]
+[ext_resource type="Script" path="res://Scripts/Game/boss_fight.gd" id="13_cvipr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kq00e"]
 texture = ExtResource("1_y2i4j")
@@ -224,6 +225,17 @@ tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 3
 sources/0 = SubResource("TileSetAtlasSource_ccr1i")
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3cbfm"]
+texture = ExtResource("8_vjgon")
+texture_region_size = Vector2i(32, 64)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_6ee48"]
+tile_size = Vector2i(32, 64)
+sources/0 = SubResource("TileSetAtlasSource_3cbfm")
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ujywx"]
 size = Vector2(29.5, 234)
 
@@ -285,6 +297,9 @@ y_sort_origin = 8
 scale = Vector2(1.495, 1.495)
 tile_set = SubResource("TileSet_3hoaa")
 
+[node name="Ruins" type="TileMapLayer" parent="Environment" unique_id=1956140150]
+tile_set = SubResource("TileSet_6ee48")
+
 [node name="Enemies" type="Node2D" parent="." unique_id=1422358562]
 z_index = -1
 
@@ -319,7 +334,6 @@ fallen_duration = null
 attack_pattern = null
 rest_time_min = null
 rest_time_max = null
-void_burst_scene = null
 void_burst_frame = null
 
 [node name="Exit" type="Area2D" parent="." unique_id=80871674]

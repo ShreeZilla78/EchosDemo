@@ -64,6 +64,8 @@ func _process(delta: float) -> void:
 				light.energy -= 0.6 * delta
 			else:
 				boss.show()
+				# The player may already be standing in his area
+				boss.try_start_fight()
 				boss_fight.roar(boss.global_position)
 				
 				_set_step(Step.DONE)

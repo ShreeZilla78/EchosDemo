@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Game/boss_health_bar.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Assets/Boss/The Sun BIrd/Helios_HealthBar.png" id="2_bar"]
+[ext_resource type="FontFile" path="res://Assets/Silkscreen/Silkscreen-Bold.ttf" id="3_font"]
+
+[sub_resource type="FontVariation" id="FontVariation_name"]
+base_font = ExtResource("3_font")
+spacing_glyph = -4
+spacing_space = -8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.12156863, 0.1254902, 0.14901961, 1)
+
+[node name="BossHealthBar" type="CanvasLayer"]
+layer = 5
+script = ExtResource("1_script")
+
+[node name="Root" type="Control" parent="."]
+texture_filter = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -310.0
+offset_top = 8.0
+offset_right = 310.0
+offset_bottom = 100.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Root"]
+layout_mode = 0
+offset_right = 620.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.08, 0.08, 0.1, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.1, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = SubResource("FontVariation_name")
+theme_override_font_sizes/font_size = 32
+text = "SOL HELIOS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Chip" type="TextureProgressBar" parent="Root"]
+layout_mode = 0
+offset_top = 46.0
+offset_right = 155.0
+offset_bottom = 57.0
+scale = Vector2(4, 4)
+mouse_filter = 2
+step = 0.01
+value = 100.0
+texture_under = ExtResource("2_bar")
+texture_progress = ExtResource("2_bar")
+tint_under = Color(0.3, 0.25, 0.3, 1)
+tint_progress = Color(2.2, 4, 3, 1)
+
+[node name="Fill" type="TextureProgressBar" parent="Root"]
+layout_mode = 0
+offset_top = 46.0
+offset_right = 155.0
+offset_bottom = 57.0
+scale = Vector2(4, 4)
+mouse_filter = 2
+step = 0.01
+value = 100.0
+texture_progress = ExtResource("2_bar")
+
+[node name="Highlight" type="ColorRect" parent="Root"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 50.0
+offset_right = 616.0
+offset_bottom = 54.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.25)
+
+[node name="Shade" type="ColorRect" parent="Root"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 78.0
+offset_right = 616.0
+offset_bottom = 86.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.25)
+
+[node name="Frame" type="Panel" parent="Root"]
+layout_mode = 0
+offset_top = 46.0
+offset_right = 620.0
+offset_bottom = 90.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")

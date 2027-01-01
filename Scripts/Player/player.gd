@@ -23,6 +23,10 @@ var hitbox_offset: Vector2
 var is_attacking: bool = false
 var allow_attack: bool = true
 
+## Attacks like Sol's peck are parried if they land within this many seconds of pressing attack.
+@export var PARRY_WINDOW: float = 0.25
+var parry_time_left: float = 0.0
+
 @export var FRICTION: float = 400.0
 var is_knocked_back: bool = false
 
@@ -54,6 +58,7 @@ func _physics_process(delta: float) -> void:
 		MainMaps.save_game.player_stats.update_save(MAX_HEALTH, health, last_direction, strength, enemy, is_dead)
 	
 	dash_cooldown_left -= delta
+	parry_time_left -= delta
 	if dash_unlocked and not is_attacking and not is_knocked_back and dash_cooldown_left <= 0.0 and Input.is_action_just_pressed("dash"):
 		dash_time_left = DASH_TIME
 		dash_cooldown_left = DASH_COOLDOWN
@@ -118,6 +123,9 @@ func animation(prefix: String, dir: Vector2) -> void:
 #-----------------------------------------------
 
 func attack() -> void:
+	# Only a fresh swing opens the window, so mashing attack doesn't keep it open.
+	if not is_attacking:
+		parry_time_left = PARRY_WINDOW
 	is_attacking = true
 	#hitbox.monitoring = true
 	
@@ -184,6 +192,10 @@ func take_damage(damage: int, attacker_position: Vector2, applied_knockback: flo
 ## Attacks like Sol's Void Burst ask this so a dash can pass through them.
 func is_dashing() -> bool:
 	return dash_time_left > 0.0
+
+## Sol's peck asks this to see if it gets reflected.
+func is_parrying() -> bool:
+	return parry_time_left > 0.0
 
 func go_to_position(pos: Vector2 = Vector2.ZERO):
 	global_position = pos

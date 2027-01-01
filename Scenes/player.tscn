@@ -281,7 +281,8 @@ wait_time = 0.15
 [node name="PointLight2D2" type="PointLight2D" parent="." unique_id=1586088863]
 y_sort_enabled = true
 scale = Vector2(40, 40)
-energy = 0.0
+color = Color(1, 1, 0.78431374, 1)
+energy = 0.06
 shadow_enabled = true
 texture = SubResource("GradientTexture2D_6t5aa")
 

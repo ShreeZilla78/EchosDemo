@@ -4,7 +4,7 @@ class_name VoidBurst
 
 @export var damage: int = 6
 @export var knockback: float = 400.0
-@export var start_radius: float = 60.0
+@export var start_radius: float = 20.0
 @export var max_radius: float = 900.0
 ## Seconds the ring takes to grow from start radius to maxradius.
 @export var expand_time: float = 1.4

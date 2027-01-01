@@ -1,11 +1,13 @@
 extends Resource
 class_name PlayerStats
 
-@export var MAX_HEALTH: int = 30
+@export var MAX_HEALTH: int = 100
+## Original Max Health is 30
 
 @export var health: int = MAX_HEALTH
 @export var last_direction: Vector2 = Vector2.RIGHT
-@export var strength: int = 8
+@export var strength: int = 25
+## Orginal Strengh is 8
 @export var enemy = null
 @export var is_dead: bool = false
 
