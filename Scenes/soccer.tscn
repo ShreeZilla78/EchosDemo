@@ -298,6 +298,8 @@ scale = Vector2(1.495, 1.495)
 tile_set = SubResource("TileSet_3hoaa")
 
 [node name="Ruins" type="TileMapLayer" parent="Environment" unique_id=1956140150]
+scale = Vector2(2.5, 2.5)
+tile_map_data = PackedByteArray("AAAuAAgAAAABAAAAAAAsAAcAAAABAAAAAAArAAcAAAABAAAAAAAqAAcAAAABAAAAAAApAAcAAAAAAAAAAAAtAAgAAAAAAAAAAAA0AAgAAAACAAAAAAAzAAgAAAABAAAAAAA1AAcAAAABAAAAAAA2AAcAAAABAAAAAAA3AAcAAAABAAAAAAA=")
 tile_set = SubResource("TileSet_6ee48")
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1422358562]
@@ -324,8 +326,7 @@ z_index = -1
 position = Vector2(319, 182.5)
 
 [node name="Sol Helios" parent="." unique_id=1954388289 instance=ExtResource("10_ru012")]
-visible = false
-position = Vector2(3957, 988)
+position = Vector2(3937, 994)
 attack_damage = null
 attack_cooldown = null
 player_knockback = null

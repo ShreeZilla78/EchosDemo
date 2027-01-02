@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bmmfpix0e4qaa" path="res://Assets/Boss/The Sun BIrd/Roc-Sheet.png" id="1_jocq6"]
 [ext_resource type="Script" uid="uid://drat7c5lu1q8o" path="res://Scripts/Enemies/sol_helios.gd" id="1_tpj7n"]
 [ext_resource type="PackedScene" path="res://Scenes/boss_health_bar.tscn" id="3_bossbar"]
-[ext_resource type="Script" path="res://Scripts/Game/boss_arena.gd" id="4_arena"]
+[ext_resource type="Script" uid="uid://drjudyhn04uyo" path="res://Scripts/Game/boss_arena.gd" id="4_arena"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jocq6"]
 radius = 6.0
@@ -314,20 +314,23 @@ shape = SubResource("CapsuleShape2D_jocq6")
 scale = Vector2(2.5, 2.5)
 sprite_frames = SubResource("SpriteFrames_tliiy")
 animation = &"attack_voidBurst"
-frame = 16
+frame = 25
+frame_progress = 1.0
 
 [node name="Attack_Area" type="Area2D" parent="." unique_id=430081035]
+visible = false
 scale = Vector2(24, 24)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Attack_Area" unique_id=360800445]
 shape = SubResource("CircleShape2D_kqc48")
 
-[node name="Arena" type="Node2D" parent="."]
+[node name="Arena" type="Node2D" parent="." unique_id=315696849]
 script = ExtResource("4_arena")
 
-[node name="BossHealthBar" parent="." instance=ExtResource("3_bossbar")]
+[node name="BossHealthBar" parent="." unique_id=345250893 instance=ExtResource("3_bossbar")]
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1374397945]
+visible = false
 y_sort_enabled = true
 scale = Vector2(40, 40)
 color = Color(1, 1, 0.78431374, 1)
