@@ -13,7 +13,7 @@
 [ext_resource type="Script" uid="uid://cwoqeg1jwbiqr" path="res://Scripts/Game/spawn_point.gd" id="10_6fp7e"]
 [ext_resource type="PackedScene" uid="uid://s8yj68oq0vde" path="res://Scenes/sol_helios.tscn" id="10_ru012"]
 [ext_resource type="Script" uid="uid://bjs43o31man1y" path="res://Scripts/Game/tutorial.gd" id="12_e6e7t"]
-[ext_resource type="Script" uid="uid://k2hw3x7d35gd" path="res://Scripts/Game/boss_fight.gd" id="13_cvipr"]
+[ext_resource type="Script" path="res://Scripts/Game/boss_fight.gd" id="13_cvipr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kq00e"]
 texture = ExtResource("1_y2i4j")
@@ -298,6 +298,7 @@ scale = Vector2(1.495, 1.495)
 tile_set = SubResource("TileSet_3hoaa")
 
 [node name="Ruins" type="TileMapLayer" parent="Environment" unique_id=1956140150]
+visible = false
 scale = Vector2(2.5, 2.5)
 tile_map_data = PackedByteArray("AAAuAAgAAAABAAAAAAAsAAcAAAABAAAAAAArAAcAAAABAAAAAAAqAAcAAAABAAAAAAApAAcAAAAAAAAAAAAtAAgAAAAAAAAAAAA0AAgAAAACAAAAAAAzAAgAAAABAAAAAAA1AAcAAAABAAAAAAA2AAcAAAABAAAAAAA3AAcAAAABAAAAAAA=")
 tile_set = SubResource("TileSet_6ee48")
